@@ -282,8 +282,15 @@ footer{border-top:1px solid var(--line); padding-block:28px; color:var(--muted);
 .lang{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:2px; background:var(--surface)}
 .lang button{border:0; background:transparent; padding:4px 10px; border-radius:999px; cursor:pointer; font-size:.8rem; font-weight:600; color:var(--muted); letter-spacing:.04em}
 .lang button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
-:root:not([lang="en"]) .eyebrow,.eyebrow.thai{letter-spacing:.04em}
 :root[lang="en"] [data-l="th"], :root:not([lang="en"]) [data-l="en"]{display:none!important}
+.promo{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:center; padding:28px; border-radius:18px; text-decoration:none; color:var(--hero-ink); border:1px solid rgba(201,164,92,.35);
+  background:radial-gradient(circle at 90% 10%, rgba(201,164,92,.28), transparent 45%), linear-gradient(135deg,#241A4A 0%,#4F1964 60%,#7A3A93 100%)}
+.promo h2{color:var(--hero-ink)} .promo p{color:var(--hero-muted); max-width:44rem; font-weight:300} .promo .eyebrow{color:#C9A45C}
+.promo .btn.primary{background:#C9A45C; color:#1E0A26; border-color:#C9A45C}
+.promo:hover{border-color:#C9A45C}
+.promo h2::after{display:none!important}
+@media (max-width:700px){.promo{grid-template-columns:minmax(0,1fr); padding:22px}}
+nav.tabs a.nav-ext{border:1px solid var(--line)}
 </style>
 
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -304,6 +311,7 @@ footer{border-top:1px solid var(--line); padding-block:28px; color:var(--muted);
       <a href="#cards" data-v="cards"><span data-l="th">ไพ่ 78 ใบ</span><span data-l="en">78 Cards</span></a>
       <a href="#spreads" data-v="spreads"><span data-l="th">การวางไพ่</span><span data-l="en">Spreads</span></a>
       <a href="#practice" data-v="practice"><span data-l="th">ฝึกเปิดไพ่</span><span data-l="en">Practice</span></a>
+      <a href="destiny-matrix.html" class="nav-ext"><span>Destiny Matrix</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Language / ภาษา"><button data-lang="th" aria-pressed="true">TH</button><button data-lang="en" aria-pressed="false">EN</button></div>
   </div>
@@ -417,6 +425,17 @@ footer{border-top:1px solid var(--line); padding-block:28px; color:var(--muted);
         <div class="panel"><h3><span data-l="th">ไพ่กลับหัวเยอะ</span><span data-l="en">Many reversals</span></h3><p class="muted"><span data-l="th">พลังติดขัด มีเรื่องที่ยังไม่ยอมรับ หรือเวลายังไม่เหมาะ ลองถามต่อว่าอะไรคือสิ่งที่ขวางอยู่</span><span data-l="en">Energy is stuck, something hasn't been accepted, or the timing is off. Ask a follow-up about what stands in the way.</span></p></div>
         <div class="panel"><h3><span data-l="th">ทิศทางของภาพ</span><span data-l="en">Where figures face</span></h3><p class="muted"><span data-l="th">ตัวละครในไพ่หันไปทางไหน หันเข้าหาไพ่ใบอื่นหรือหันหนี ใช้เป็นเบาะแสว่าเรื่องไหลไปทางไหน</span><span data-l="en">Notice whether figures face toward or away from neighbouring cards. It hints at which way the story flows.</span></p></div>
       </div>
+    </div>
+
+    <div class="sec">
+      <a class="promo" href="destiny-matrix.html">
+        <div class="stack" style="gap:10px;min-width:0">
+          <div class="eyebrow"><span data-l="th">เรียนต่อยอด</span><span data-l="en">Keep learning</span></div>
+          <h2><span data-l="th">Destiny Matrix: ถอดรหัสพลังงาน 22 ประการจากวันเกิด</span><span data-l="en">Destiny Matrix: decode the 22 energies in a birth date</span></h2>
+          <p><span data-l="th">หลักสูตร 4 ระดับ เครื่องคำนวณผังวันเกิด คลังพลังงาน 22 แบบ หางกรรม 26 รหัส พร้อมแบบฝึกหัด แบบทดสอบ และแฟลชการ์ด</span><span data-l="en">A four-level course, a birth-chart calculator, the 22 energies, 26 karmic tail codes, plus drills, a quiz and flashcards. Content is in Thai.</span></p>
+        </div>
+        <span class="btn primary"><span data-l="th">เปิดหลักสูตร</span><span data-l="en">Open the course</span></span>
+      </a>
     </div>
 
     <div class="sec">
@@ -1765,7 +1784,7 @@ function detailHTML(c,rev){
     <div class="dlg-art"><div class="art">${cardSVG(c,rev)}</div>
       <div class="seg" role="group"><button data-rev="0" aria-pressed="${!rev}">${T("ไพ่ตั้ง","Upright")}</button><button data-rev="1" aria-pressed="${rev}">${T("กลับหัว","Reversed")}</button></div></div>
     <div class="dlg-body">
-      <div class="dlg-head"><span class="eyebrow${LANG==="en"?" thai":""}">${esc(SUB(c))}</span><h2 id="dlg-title">${esc(NAME(c))}${rev?` <span style="color:var(--rev);font-size:.6em;font-family:var(--f-body);font-weight:700">${T("กลับหัว","Reversed")}</span>`:""}</h2></div>
+      <div class="dlg-head"><span class="eyebrow">${esc(SUB(c))}</span><h2 id="dlg-title">${esc(NAME(c))}${rev?` <span style="color:var(--rev);font-size:.6em;font-family:var(--f-body);font-weight:700">${T("กลับหัว","Reversed")}</span>`:""}</h2></div>
       <div class="meta">${meta.map(m=>`<span>${esc(m)}</span>`).join("")}</div>
       <div class="kws">${kws}</div>
       ${body}

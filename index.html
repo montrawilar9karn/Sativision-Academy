@@ -51,7 +51,14 @@ button{font:inherit; color:inherit}
 /* header */
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--surface)}
 .top{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
-.top .wrap{display:flex; align-items:center; gap:12px 20px; flex-wrap:wrap; padding-block:10px}
+.topbar{display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap; padding-block:8px}
+.topbar .lang{margin-left:auto}
+.pages{display:flex; gap:4px; flex-wrap:wrap}
+.pages a{padding:6px 14px; border-radius:999px; text-decoration:none; color:var(--muted); font-weight:500; font-size:.9rem; border:1px solid transparent}
+.pages a:hover{color:var(--ink); background:var(--surface-2)}
+.pages a[aria-current="page"]{background:var(--gold); color:#1E0A26; font-weight:600}
+.subbar{border-top:1px solid var(--line); padding-block:6px; overflow-x:auto}
+.subbar nav.tabs{margin-left:0; flex-wrap:nowrap; white-space:nowrap}
 .brand{font-family:var(--f-display); font-size:1.15rem; display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
 .logo{display:block; aspect-ratio:640/121; background:var(--logo); -webkit-mask:var(--logo-img) center/contain no-repeat; mask:var(--logo-img) center/contain no-repeat}
 .brand .logo{height:26px}
@@ -291,6 +298,45 @@ footer{border-top:1px solid var(--line); padding-block:28px; color:var(--muted);
 .promo h2::after{display:none!important}
 @media (max-width:700px){.promo{grid-template-columns:minmax(0,1fr); padding:22px}}
 nav.tabs a.nav-ext{border:1px solid var(--line)}
+
+.pillars{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.pillar{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px; min-width:0}
+.pillar h3{font-size:1.05rem}
+.pillar .q{font-style:italic; color:var(--muted); font-size:.92rem}
+.pillar .ic{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); color:var(--accent); font-family:var(--f-display); font-weight:600}
+.dsel{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px}
+.dsel button{aspect-ratio:1; border-radius:14px; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-family:var(--f-display); font-size:1.6rem; font-weight:600; color:var(--ink); display:grid; place-items:center; position:relative}
+.dsel button:hover{border-color:var(--accent)}
+.dsel button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--accent-ink); border-color:transparent}
+.dsel button i{position:absolute; right:6px; top:4px; font-style:normal; font-size:.62rem; font-family:var(--f-body); font-weight:600; opacity:.9}
+.dsel button i.ex{color:var(--rev)} .dsel button[aria-pressed="true"] i{color:inherit}
+.dsel button i.ms{color:var(--brass)}
+.dpanel{display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:28px; border:1px solid var(--line); border-radius:18px; background:var(--surface)}
+.big{font-family:var(--f-display); font-weight:600; font-size:7rem; line-height:1; background:linear-gradient(135deg,var(--accent),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.dpanel .side{display:flex; flex-direction:column; gap:10px; align-items:flex-start}
+.dpanel .body{display:flex; flex-direction:column; gap:16px; min-width:0}
+.two-col{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.lt,.sh{padding:14px 16px; border-radius:12px; background:var(--surface-2)}
+.lt h4,.sh h4,.blk2 h4{margin:0 0 4px; font-size:.78rem; letter-spacing:.1em; font-weight:700}
+.lt h4{color:var(--brass)} .sh h4{color:var(--rev)} .blk2 h4{color:var(--muted)}
+.ask{padding:14px 18px; border-left:3px solid var(--gold); background:var(--surface-2); border-radius:0 12px 12px 0; font-style:italic}
+.an{display:grid; gap:16px; padding:22px; border:1px solid var(--line); border-radius:18px; background:var(--surface)}
+.an input{padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; width:100%; min-width:0}
+.bars{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px; align-items:end; height:130px}
+.bar{display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px; height:100%; min-width:0}
+.bar div{width:100%; border-radius:6px 6px 0 0; background:var(--accent-2); min-height:3px; transition:height .3s}
+.bar.ex div{background:var(--rev)} .bar.ms div{background:var(--line)}
+.bar b{font-family:var(--f-display); font-size:1rem} .bar small{font-size:.78rem; color:var(--muted)}
+.stepper{display:grid; gap:12px; counter-reset:p}
+.stepper li{list-style:none; counter-increment:p; display:grid; grid-template-columns:44px minmax(0,1fr); gap:14px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+.stepper li::before{content:counter(p); width:40px; height:40px; border-radius:50%; border:1px solid var(--brass); color:var(--brass); display:grid; place-items:center; font-family:var(--f-display); font-size:1.2rem}
+.stepper{margin:0; padding:0}
+.sec{scroll-margin-top:110px}
+@media (max-width:860px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))} .dpanel{grid-template-columns:minmax(0,1fr)} .big{font-size:5rem} .dpanel .side{flex-direction:row; align-items:center; flex-wrap:wrap}}
+@media (max-width:560px){.pillars{grid-template-columns:minmax(0,1fr)} .two-col{grid-template-columns:minmax(0,1fr)} .dsel{grid-template-columns:repeat(5,minmax(0,1fr))} .dpanel{padding:20px 16px}}
+.promo-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.promo-row .promo{grid-template-columns:minmax(0,1fr); gap:16px}
+@media (max-width:700px){.promo-row{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -303,18 +349,24 @@ nav.tabs a.nav-ext{border:1px solid var(--line)}
 </svg>
 
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="#start" aria-label="SatiVision"><span class="logo" role="img" aria-label="SatiVision"></span><small><span data-l="th">ตำราไพ่ทาโรต์</span><span data-l="en">Tarot Handbook</span></small></a>
-    <nav class="tabs" aria-label="Main">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="SatiVision"><span class="logo" role="img" aria-label="SatiVision"></span></a>
+    <nav class="pages" aria-label="SatiVision">
+      <a href="index.html" aria-current="page"><span data-l="th">ไพ่ทาโรต์</span><span data-l="en">Tarot</span></a>
+      <a href="destiny-matrix.html">Destiny Matrix</a>
+      <a href="numerology.html"><span data-l="th">เลขศาสตร์</span><span data-l="en">Numerology</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / ภาษา"><button data-lang="th" aria-pressed="true">TH</button><button data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+  <div class="subbar"><div class="wrap">
+    <nav class="tabs" aria-label="Tarot">
       <a href="#start" data-v="start"><span data-l="th">เริ่มต้น</span><span data-l="en">Start</span></a>
       <a href="#deck" data-v="deck"><span data-l="th">โครงสร้างสำรับ</span><span data-l="en">The Deck</span></a>
       <a href="#cards" data-v="cards"><span data-l="th">ไพ่ 78 ใบ</span><span data-l="en">78 Cards</span></a>
       <a href="#spreads" data-v="spreads"><span data-l="th">การวางไพ่</span><span data-l="en">Spreads</span></a>
       <a href="#practice" data-v="practice"><span data-l="th">ฝึกเปิดไพ่</span><span data-l="en">Practice</span></a>
-      <a href="destiny-matrix.html" class="nav-ext"><span>Destiny Matrix</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Language / ภาษา"><button data-lang="th" aria-pressed="true">TH</button><button data-lang="en" aria-pressed="false">EN</button></div>
-  </div>
+  </div></div>
 </header>
 
 <main>
@@ -428,14 +480,24 @@ nav.tabs a.nav-ext{border:1px solid var(--line)}
     </div>
 
     <div class="sec">
-      <a class="promo" href="destiny-matrix.html">
-        <div class="stack" style="gap:10px;min-width:0">
-          <div class="eyebrow"><span data-l="th">เรียนต่อยอด</span><span data-l="en">Keep learning</span></div>
-          <h2><span data-l="th">Destiny Matrix: ถอดรหัสพลังงาน 22 ประการจากวันเกิด</span><span data-l="en">Destiny Matrix: decode the 22 energies in a birth date</span></h2>
-          <p><span data-l="th">หลักสูตร 4 ระดับ เครื่องคำนวณผังวันเกิด คลังพลังงาน 22 แบบ หางกรรม 26 รหัส พร้อมแบบฝึกหัด แบบทดสอบ และแฟลชการ์ด</span><span data-l="en">A four-level course, a birth-chart calculator, the 22 energies, 26 karmic tail codes, plus drills, a quiz and flashcards. Content is in Thai.</span></p>
-        </div>
-        <span class="btn primary"><span data-l="th">เปิดหลักสูตร</span><span data-l="en">Open the course</span></span>
-      </a>
+      <div class="promo-row">
+        <a class="promo" href="destiny-matrix.html">
+          <div class="stack" style="gap:10px;min-width:0">
+            <div class="eyebrow"><span data-l="th">เรียนต่อยอด</span><span data-l="en">Keep learning</span></div>
+            <h2><span data-l="th">Destiny Matrix: ถอดรหัสพลังงาน 22 ประการจากวันเกิด</span><span data-l="en">Destiny Matrix: the 22 energies in a birth date</span></h2>
+            <p><span data-l="th">หลักสูตร 4 ระดับ เครื่องคำนวณผังวันเกิด คลังพลังงาน 22 แบบ หางกรรม 26 รหัส พร้อมแบบทดสอบและแฟลชการ์ด</span><span data-l="en">A four-level course, a birth-chart calculator, 22 energies, 26 karmic tail codes, a quiz and flashcards.</span></p>
+          </div>
+          <span class="btn primary"><span data-l="th">เปิดหลักสูตร</span><span data-l="en">Open the course</span></span>
+        </a>
+        <a class="promo" href="numerology.html">
+          <div class="stack" style="gap:10px;min-width:0">
+            <div class="eyebrow"><span data-l="th">เรียนต่อยอด</span><span data-l="en">Keep learning</span></div>
+            <h2><span data-l="th">เลขศาสตร์ 0–9 ข้ามวัฒนธรรม</span><span data-l="en">Numerology 0–9 across cultures</span></h2>
+            <p><span data-l="th">เทียบเลขแต่ละตัวในเลขศาสตร์สากล โหราศาสตร์ไทย-ภารตะ ความเชื่อจีน และไพ่ทาโรต์ พร้อมเครื่องมือดูเลขเกินและเลขขาด</span><span data-l="en">Compare each digit across Western numerology, Thai-Indian astrology, Chinese belief and tarot, with a tool for excess and missing digits.</span></p>
+          </div>
+          <span class="btn primary"><span data-l="th">เปิดคู่มือ</span><span data-l="en">Open the guide</span></span>
+        </a>
+      </div>
     </div>
 
     <div class="sec">
@@ -564,7 +626,7 @@ nav.tabs a.nav-ext{border:1px solid var(--line)}
 </section>
 </main>
 
-<footer><div class="wrap"><b style="font-family:var(--f-display);color:var(--accent)">SatiVision Academy</b> · <span data-l="th">ตำราไพ่ทาโรต์ · ความหมายอิงระบบ Rider–Waite–Smith และการเทียบโหราศาสตร์แบบ Golden Dawn · ภาพไพ่ในหน้านี้วาดขึ้นใหม่เพื่อการเรียนรู้</span><span data-l="en">Tarot Handbook · Meanings follow the Rider–Waite–Smith tradition with Golden Dawn astrological correspondences · Card art on this page is original, drawn for learning</span></div></footer>
+<footer><div class="wrap"><a href="destiny-matrix.html" style="margin-right:14px">Destiny Matrix</a><a href="numerology.html" style="margin-right:14px"><span data-l="th">เลขศาสตร์</span><span data-l="en">Numerology</span></a><br><b style="font-family:var(--f-display);color:var(--accent)">SatiVision Academy</b> · <span data-l="th">ตำราไพ่ทาโรต์ · ความหมายอิงระบบ Rider–Waite–Smith และการเทียบโหราศาสตร์แบบ Golden Dawn · ภาพไพ่ในหน้านี้วาดขึ้นใหม่เพื่อการเรียนรู้</span><span data-l="en">Tarot Handbook · Meanings follow the Rider–Waite–Smith tradition with Golden Dawn astrological correspondences · Card art on this page is original, drawn for learning</span></div></footer>
 
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 

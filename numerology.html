@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SatiVision เลขศาสตร์ 0–9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: sticky tab bar over five views; a deep-teal "night sky" hero, then a centred 72rem column. Cards are drawn in SVG from the data, never images. */
+/* Layout: sticky tab bar over five views; a night-indigo to plum hero with gold glow (SatiVision brand), then a centred 72rem column. Cards are drawn in SVG from the data. */
+:root{
+  --bg:#FDFBFE; --surface:#FFFFFF; --surface-2:#EFE7F8; --ink:#1E0A26; --muted:#75637D; --line:#E4D6EC;
+  --accent:#4F1964; --accent-2:#7A3A93; --accent-ink:#FFFFFF; --brass:#96732F; --gold:#C9A45C; --rev:#A8325A;
+  --logo:#4F1964;
+  --hero-ink:#F4ECF7; --hero-muted:#C9B6D4;
+  --card:#FFFFFF; --card-ink:#2E1438; --card-line:#E4D6EC; --back:#4F1964; --back-2:#C9A45C;
+  --major:#A8823D; --wands:#B4572E; --cups:#3B55A0; --swords:#6A5F86; --pentacles:#4E7A3C;
+  --f-display:"Lora", "Sarabun", Georgia, serif;
+  --f-body:"Poppins", "Sarabun", "Leelawadee UI", "Thonburi", system-ui, sans-serif;
+  --shadow:0 1px 2px rgba(45,20,56,.06), 0 8px 24px -12px rgba(45,20,56,.28);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#140E29; --surface:#1D1538; --surface-2:#271D4A; --ink:#F4ECF7; --muted:#C2B0CE; --line:#352960;
+  --accent:#D4BCE1; --accent-2:#EADCF0; --accent-ink:#241A4A; --brass:#C9A45C; --gold:#C9A45C; --rev:#F08FAE;
+  --logo:#F4ECF7;
+  --card:#221A42; --card-ink:#F4ECF7; --card-line:#3B2E6E; --back:#4F1964; --back-2:#C9A45C;
+  --major:#D9B66E; --wands:#E8936A; --cups:#8FA6E8; --swords:#B9AEDA; --pentacles:#9CC47F;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -12px rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#140E29; --surface:#1D1538; --surface-2:#271D4A; --ink:#F4ECF7; --muted:#C2B0CE; --line:#352960;
+  --accent:#D4BCE1; --accent-2:#EADCF0; --accent-ink:#241A4A; --brass:#C9A45C; --gold:#C9A45C; --rev:#F08FAE;
+  --logo:#F4ECF7;
+  --card:#221A42; --card-ink:#F4ECF7; --card-line:#3B2E6E; --back:#4F1964; --back-2:#C9A45C;
+  --major:#D9B66E; --wands:#E8936A; --cups:#8FA6E8; --swords:#B9AEDA; --pentacles:#9CC47F;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -12px rgba(0,0,0,.6); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.8; -webkit-font-smoothing:antialiased}
+.sec > h2::after,.stack > h2::after{content:""; display:block; height:2px; width:44px; margin-top:12px; border-radius:2px; background:linear-gradient(90deg,#C9A45C,#F4EAD5)}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; line-height:1.35; text-wrap:balance; margin:0}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+.wrap{max-width:72rem; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.prose{max-width:42rem}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--brass); font-weight:600}
+
+/* header */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--surface)}
+.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.topbar{display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap; padding-block:8px}
+.topbar .lang{margin-left:auto}
+.pages{display:flex; gap:4px; flex-wrap:wrap}
+.pages a{padding:6px 14px; border-radius:999px; text-decoration:none; color:var(--muted); font-weight:500; font-size:.9rem; border:1px solid transparent}
+.pages a:hover{color:var(--ink); background:var(--surface-2)}
+.pages a[aria-current="page"]{background:var(--gold); color:#1E0A26; font-weight:600}
+.subbar{border-top:1px solid var(--line); padding-block:6px; overflow-x:auto}
+.subbar nav.tabs{margin-left:0; flex-wrap:nowrap; white-space:nowrap}
+.brand{font-family:var(--f-display); font-size:1.15rem; display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+.logo{display:block; aspect-ratio:640/121; background:var(--logo); -webkit-mask:var(--logo-img) center/contain no-repeat; mask:var(--logo-img) center/contain no-repeat}
+.brand .logo{height:26px}
+.brand small{font-family:var(--f-body); font-size:.78rem; color:var(--muted); letter-spacing:.04em; border-left:1px solid var(--line); padding-left:10px}
+nav.tabs{display:flex; flex-wrap:wrap; gap:4px; margin-left:auto}
+nav.tabs a{padding:6px 12px; border-radius:999px; text-decoration:none; color:var(--muted); font-weight:500; font-size:.95rem}
+nav.tabs a:hover{color:var(--ink); background:var(--surface-2)}
+nav.tabs a[aria-current="page"]{background:var(--accent); color:var(--accent-ink)}
+
+section.view{padding-block:40px 72px}
+.stack{display:flex; flex-direction:column; gap:20px}
+.sec{display:flex; flex-direction:column; gap:20px; padding-block:36px; border-top:1px solid var(--line)}
+.sec:first-child{border-top:0; padding-top:0}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px)); padding-top:env(safe-area-inset-top, 0px); position:relative; overflow:hidden;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(201,164,92,.30), transparent 42%),
+    radial-gradient(circle at 12% 92%, rgba(201,164,92,.14), transparent 40%),
+    radial-gradient(1.2px 1.2px at 14% 22%, #fff9 50%, transparent 51%),
+    radial-gradient(1px 1px at 62% 12%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 80%, #fff6 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 94% 70%, #fff7 50%, transparent 51%),
+    linear-gradient(135deg,#241A4A 0%,#4F1964 55%,#7A3A93 100%);
+  color:var(--hero-ink)}
+.hero .logo{--logo:#F4ECF7; width:min(300px,70%)}
+.goldline{height:3px; width:96px; border-radius:3px; background:linear-gradient(90deg,#C9A45C,#F4EAD5)}
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:32px; align-items:center; padding-block:56px 64px}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem)}
+.hero h1{font-weight:700} .hero h1 .nw{font-style:normal} @media (min-width:481px){.hero h1 .nw{white-space:nowrap}} .hero h1 span{color:#F4EAD5; font-style:italic; font-weight:500}
+.hero p{color:var(--hero-muted); max-width:34rem; font-size:1.05rem; font-weight:300}
+.hero .eyebrow{color:#C9A45C; letter-spacing:.3em}
+.hero-copy{display:flex; flex-direction:column; gap:18px}
+.btns{display:flex; flex-wrap:wrap; gap:10px}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:11px 22px; letter-spacing:.02em; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); text-decoration:none; font-weight:600; cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--accent-ink); border-color:transparent}
+.hero .btn{background:transparent; color:var(--hero-ink); border-color:#ffffff40}
+.hero .btn.primary{background:#C9A45C; color:#1E0A26; border-color:#C9A45C}
+.fan{position:relative; height:clamp(220px,34vw,330px)}
+.fan .fc{position:absolute; left:50%; bottom:0; width:clamp(92px,13vw,150px); transform-origin:50% 115%; filter:drop-shadow(0 12px 18px rgba(0,0,0,.45)); transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fan:hover .fc{transform:translateX(-50%) rotate(calc(var(--a) * 1.25)) translateY(-6px)}
+.fan .fc{transform:translateX(-50%) rotate(var(--a))}
+
+/* learning path */
+.path{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.path a{display:flex; flex-direction:column; gap:6px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.path a:hover{border-color:var(--accent)}
+.path b{font-family:var(--f-display); font-weight:400; font-size:1.05rem}
+.path small{color:var(--muted); font-size:.92rem; line-height:1.6}
+.path .n{font-size:.78rem; color:var(--brass); letter-spacing:.1em; font-weight:700}
+
+/* steps */
+ol.steps{list-style:none; margin:0; padding:0; display:grid; gap:0; counter-reset:s}
+ol.steps li{counter-increment:s; display:grid; grid-template-columns:48px minmax(0,1fr); gap:16px; padding-block:16px; border-top:1px dashed var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s); font-family:var(--f-display); font-size:1.4rem; color:var(--brass); width:44px; height:44px; border:1px solid var(--brass); border-radius:50%; display:grid; place-items:center; line-height:1}
+ol.steps h3{font-size:1.08rem; margin-bottom:2px}
+ol.steps p{color:var(--muted)}
+
+.two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:10px; min-width:0}
+.qa{display:grid; gap:8px}
+.qa div{display:grid; grid-template-columns:72px minmax(0,1fr); gap:10px; align-items:baseline; padding:10px 12px; border-radius:10px; background:var(--surface-2)}
+.qa .tag{font-size:.8rem; font-weight:700; letter-spacing:.04em}
+.qa .bad .tag{color:var(--rev)} .qa .good .tag{color:var(--accent)}
+.note{border-left:3px solid var(--brass); padding:12px 16px; background:var(--surface); border-radius:0 10px 10px 0; color:var(--muted); font-size:.95rem}
+
+/* tables */
+.tbl{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:640px; font-size:.95rem}
+th,td{text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-weight:600; color:var(--muted); font-size:.82rem; letter-spacing:.06em; background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td .sw{display:inline-flex; align-items:center; gap:8px; font-weight:600}
+td .sw svg{width:22px; height:22px}
+
+/* journey */
+.journey{display:grid; gap:14px}
+.jrow{display:grid; grid-template-columns:180px minmax(0,1fr); gap:16px; align-items:center}
+.jrow .lab b{display:block; font-family:var(--f-display); font-weight:400}
+.jrow .lab small{color:var(--muted); line-height:1.5; display:block}
+.jcards{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px}
+.jcards button{all:unset; cursor:pointer; display:block; border-radius:6px}
+.jcards button:hover svg{transform:translateY(-3px)}
+.jcards svg{transition:transform .2s; display:block}
+
+/* card svg */
+.card-svg{display:block; width:100%; height:auto; overflow:visible}
+.card-svg.rev{transform:rotate(180deg)}
+.c-bg{fill:var(--card); stroke:var(--card-line); stroke-width:1}
+.c-frame{fill:none; stroke:var(--suit); stroke-width:1.2; opacity:.85}
+.c-ring{fill:none; stroke:var(--suit); stroke-width:1.2}
+.c-ring2{fill:none; stroke:var(--suit); stroke-width:.6; stroke-dasharray:2 3}
+.c-ray{stroke:var(--suit); stroke-width:1; opacity:.6}
+.c-glyph{fill:var(--suit); font-size:40px; text-anchor:middle; font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols","DejaVu Sans",serif}
+.c-num{fill:var(--card-ink); font-family:"Lora",Georgia,serif; font-weight:600; font-size:14px; text-anchor:middle; letter-spacing:1px}
+.c-name{fill:var(--card-ink); font-family:"Lora",Georgia,serif; font-weight:500; font-size:8.6px; text-anchor:middle; letter-spacing:.6px}
+.c-pip{color:var(--suit)}
+.c-court{fill:none; stroke:var(--suit); stroke-width:1.4; stroke-linejoin:round}
+.c-courtfill{fill:var(--suit)}
+.c-back-bg{fill:var(--back)}
+.c-back-line{fill:none; stroke:var(--back-2); stroke-width:.8; opacity:.75}
+.c-back-star{fill:var(--back-2)}
+
+/* card browser */
+.toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-weight:500; font-size:.92rem; display:inline-flex; align-items:center; gap:6px}
+.chip svg{width:16px; height:16px}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.chip[aria-pressed="true"] .c-pip{color:currentColor}
+.search{flex:1 1 220px; min-width:0; padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:18px 14px}
+.tile{all:unset; cursor:pointer; display:flex; flex-direction:column; gap:8px; border-radius:10px}
+.tile svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.12)); transition:transform .2s}
+.tile:hover svg{transform:translateY(-4px)}
+.tile:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
+.tile .tn{font-weight:600; font-size:.95rem; line-height:1.35}
+.tile .te{font-size:.8rem; color:var(--muted); line-height:1.3}
+.count{font-size:.9rem; color:var(--muted)}
+.group-h{grid-column:1/-1; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; padding-top:14px; border-top:1px solid var(--line)}
+.group-h:first-child{border-top:0; padding-top:0}
+.group-h h3{font-size:1.25rem}
+
+/* modal */
+dialog{border:0; padding:0; background:var(--surface); color:var(--ink); border-radius:18px; width:min(880px, calc(100vw - 24px)); max-height:calc(100dvh - 24px); box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(30,10,38,.6); backdrop-filter:blur(3px)}
+.dlg{display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; padding:28px}
+.dlg-art{display:flex; flex-direction:column; gap:14px; align-items:center}
+.dlg-art .art{width:100%; max-width:220px}
+.dlg-art .art svg{transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--surface-2)}
+.seg button{border:0; background:transparent; padding:5px 14px; border-radius:999px; cursor:pointer; font-weight:600; font-size:.9rem; color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+.dlg-body{display:flex; flex-direction:column; gap:16px; min-width:0}
+.dlg-head{display:flex; flex-direction:column; gap:4px}
+.dlg-head h2{font-size:clamp(1.4rem,3vw,1.9rem)}
+.meta{display:flex; flex-wrap:wrap; gap:6px}
+.meta span{font-size:.8rem; padding:3px 10px; border-radius:999px; background:var(--surface-2); color:var(--muted)}
+.kws{display:flex; flex-wrap:wrap; gap:6px}
+.kw{font-size:.88rem; padding:3px 10px; border-radius:6px; border:1px solid color-mix(in srgb, var(--suit) 55%, transparent); color:var(--ink)}
+.kw.r{border-color:color-mix(in srgb, var(--rev) 55%, transparent)}
+.blk{display:flex; flex-direction:column; gap:4px}
+.blk h4{margin:0; font-size:.82rem; letter-spacing:.08em; color:var(--muted); font-weight:700}
+.blk.revb h4{color:var(--rev)}
+.adv{padding:12px 16px; border-radius:12px; background:var(--surface-2); display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap; align-items:baseline}
+.adv b{font-weight:600}
+.yn{font-size:.85rem; font-weight:700; color:var(--accent)}
+.dlg-nav{display:flex; justify-content:space-between; gap:8px; padding:14px 28px; border-top:1px solid var(--line); position:sticky; bottom:0; background:var(--surface)}
+.x{position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-size:20px; line-height:1}
+
+/* spreads */
+.spread-list{display:grid; gap:20px}
+.spread{display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:28px; padding:24px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.spread ol{margin:0; padding-left:1.4em; display:grid; gap:6px}
+.spread ol b{font-weight:600}
+.spread ol span{color:var(--muted)}
+.layout{display:grid; grid-template-columns:repeat(var(--cols), var(--cw)); grid-auto-rows:calc(var(--cw) * 1.667); gap:10px; justify-content:center; align-items:center}
+.slot{position:relative; width:var(--cw); justify-self:center}
+.slot.cross{transform:rotate(90deg); z-index:2}
+.slot .pn{position:absolute; top:-8px; left:-8px; z-index:3; width:22px; height:22px; border-radius:50%; background:#C9A45C; color:#1E0A26; font-size:.75rem; font-weight:700; display:grid; place-items:center; line-height:1}
+.slot.cross .pn{transform:rotate(-90deg)}
+.ghost{aspect-ratio:3/5; border:1.5px dashed var(--line); border-radius:8px; background:var(--surface-2); display:grid; place-items:center; color:var(--muted); font-family:var(--f-display); font-size:1.1rem}
+.layout-box{overflow-x:auto; padding:14px 8px}
+
+/* practice */
+.ctrl{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; align-items:end}
+.field{display:flex; flex-direction:column; gap:6px; min-width:0}
+.field label{font-size:.85rem; font-weight:600; color:var(--muted)}
+.field select,.field input[type=text]{padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; min-width:0}
+.check{display:flex; gap:8px; align-items:center; font-size:.95rem}
+.table-cloth{background:radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--accent-2) 22%, var(--surface)), var(--surface-2)); border:1px solid var(--line); border-radius:18px; padding:24px 12px}
+.flip{perspective:900px; cursor:pointer; display:block; width:100%; background:none; border:0; padding:0}
+.flip .in{position:relative; transition:transform .7s cubic-bezier(.3,.7,.2,1); transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{backface-visibility:hidden; -webkit-backface-visibility:hidden}
+.flip .f{position:absolute; inset:0; transform:rotateY(180deg)}
+.flip svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.reading{display:grid; gap:12px}
+.ritem{display:grid; grid-template-columns:76px minmax(0,1fr); gap:16px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface); --suit:var(--brass)}
+.ritem .pos{font-size:.8rem; font-weight:700; color:var(--brass); letter-spacing:.04em}
+.ritem h3{font-size:1.1rem}
+.ritem .o{font-size:.8rem; font-weight:700; padding:1px 8px; border-radius:999px; margin-left:6px; vertical-align:middle; font-family:var(--f-body)}
+.o.up{background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent)}
+.o.dn{background:color-mix(in srgb, var(--rev) 16%, transparent); color:var(--rev)}
+.ritem .linkish{background:none; border:0; padding:0; color:var(--accent); cursor:pointer; text-decoration:underline; font-size:.92rem; justify-self:start}
+.overview{display:grid; gap:8px}
+.overview li{color:var(--ink)}
+.overview ul{margin:0; padding-left:1.2em; display:grid; gap:6px}
+
+/* quiz */
+.quiz{display:grid; grid-template-columns:200px minmax(0,1fr); gap:24px; align-items:start}
+.quiz .art{max-width:200px}
+.opts{display:grid; gap:8px}
+.opt{text-align:left; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface); cursor:pointer; line-height:1.5}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, var(--surface))}
+.opt.no{border-color:var(--rev); background:color-mix(in srgb, var(--rev) 12%, var(--surface))}
+.score{font-variant-numeric:tabular-nums; color:var(--muted); font-size:.92rem}
+
+footer{border-top:1px solid var(--line); padding-block:28px; color:var(--muted); font-size:.9rem}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr); padding-block:36px 44px}
+  .fan{height:230px}
+  .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.three{grid-template-columns:minmax(0,1fr)}
+  .jrow{grid-template-columns:minmax(0,1fr)}
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .dlg{grid-template-columns:minmax(0,1fr); padding:22px 18px}
+  .dlg-art .art{max-width:160px}
+  .dlg-nav{padding:12px 18px}
+  .quiz{grid-template-columns:minmax(0,1fr)}
+  .quiz .art{max-width:150px; margin:0 auto}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .path{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 10px}
+  .tile .te{display:none}
+  .jcards{gap:4px}
+  .ritem{grid-template-columns:56px minmax(0,1fr); gap:12px; padding:14px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important; animation:none!important}}
+:root{--logo-img:url("data:image/png;base64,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")}
+.lang{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:2px; background:var(--surface)}
+.lang button{border:0; background:transparent; padding:4px 10px; border-radius:999px; cursor:pointer; font-size:.8rem; font-weight:600; color:var(--muted); letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
+:root[lang="en"] [data-l="th"], :root:not([lang="en"]) [data-l="en"]{display:none!important}
+.promo{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:center; padding:28px; border-radius:18px; text-decoration:none; color:var(--hero-ink); border:1px solid rgba(201,164,92,.35);
+  background:radial-gradient(circle at 90% 10%, rgba(201,164,92,.28), transparent 45%), linear-gradient(135deg,#241A4A 0%,#4F1964 60%,#7A3A93 100%)}
+.promo h2{color:var(--hero-ink)} .promo p{color:var(--hero-muted); max-width:44rem; font-weight:300} .promo .eyebrow{color:#C9A45C}
+.promo .btn.primary{background:#C9A45C; color:#1E0A26; border-color:#C9A45C}
+.promo:hover{border-color:#C9A45C}
+.promo h2::after{display:none!important}
+@media (max-width:700px){.promo{grid-template-columns:minmax(0,1fr); padding:22px}}
+nav.tabs a.nav-ext{border:1px solid var(--line)}
+
+.pillars{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.pillar{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px; min-width:0}
+.pillar h3{font-size:1.05rem}
+.pillar .q{font-style:italic; color:var(--muted); font-size:.92rem}
+.pillar .ic{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); color:var(--accent); font-family:var(--f-display); font-weight:600}
+.dsel{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px}
+.dsel button{aspect-ratio:1; border-radius:14px; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-family:var(--f-display); font-size:1.6rem; font-weight:600; color:var(--ink); display:grid; place-items:center; position:relative}
+.dsel button:hover{border-color:var(--accent)}
+.dsel button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--accent-ink); border-color:transparent}
+.dsel button i{position:absolute; right:6px; top:4px; font-style:normal; font-size:.62rem; font-family:var(--f-body); font-weight:600; opacity:.9}
+.dsel button i.ex{color:var(--rev)} .dsel button[aria-pressed="true"] i{color:inherit}
+.dsel button i.ms{color:var(--brass)}
+.dpanel{display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:28px; border:1px solid var(--line); border-radius:18px; background:var(--surface)}
+.big{font-family:var(--f-display); font-weight:600; font-size:7rem; line-height:1; background:linear-gradient(135deg,var(--accent),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.dpanel .side{display:flex; flex-direction:column; gap:10px; align-items:flex-start}
+.dpanel .body{display:flex; flex-direction:column; gap:16px; min-width:0}
+.two-col{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.lt,.sh{padding:14px 16px; border-radius:12px; background:var(--surface-2)}
+.lt h4,.sh h4,.blk2 h4{margin:0 0 4px; font-size:.78rem; letter-spacing:.1em; font-weight:700}
+.lt h4{color:var(--brass)} .sh h4{color:var(--rev)} .blk2 h4{color:var(--muted)}
+.ask{padding:14px 18px; border-left:3px solid var(--gold); background:var(--surface-2); border-radius:0 12px 12px 0; font-style:italic}
+.an{display:grid; gap:16px; padding:22px; border:1px solid var(--line); border-radius:18px; background:var(--surface)}
+.an input{padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; width:100%; min-width:0}
+.bars{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px; align-items:end; height:130px}
+.bar{display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px; height:100%; min-width:0}
+.bar div{width:100%; border-radius:6px 6px 0 0; background:var(--accent-2); min-height:3px; transition:height .3s}
+.bar.ex div{background:var(--rev)} .bar.ms div{background:var(--line)}
+.bar b{font-family:var(--f-display); font-size:1rem} .bar small{font-size:.78rem; color:var(--muted)}
+.stepper{display:grid; gap:12px; counter-reset:p}
+.stepper li{list-style:none; counter-increment:p; display:grid; grid-template-columns:44px minmax(0,1fr); gap:14px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+.stepper li::before{content:counter(p); width:40px; height:40px; border-radius:50%; border:1px solid var(--brass); color:var(--brass); display:grid; place-items:center; font-family:var(--f-display); font-size:1.2rem}
+.stepper{margin:0; padding:0}
+.sec{scroll-margin-top:110px}
+@media (max-width:860px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))} .dpanel{grid-template-columns:minmax(0,1fr)} .big{font-size:5rem} .dpanel .side{flex-direction:row; align-items:center; flex-wrap:wrap}}
+@media (max-width:560px){.pillars{grid-template-columns:minmax(0,1fr)} .two-col{grid-template-columns:minmax(0,1fr)} .dsel{grid-template-columns:repeat(5,minmax(0,1fr))} .dpanel{padding:20px 16px}}
+.promo-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.promo-row .promo{grid-template-columns:minmax(0,1fr); gap:16px}
+@media (max-width:700px){.promo-row{grid-template-columns:minmax(0,1fr)}}
+:root{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+</style>
+
+</head><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="sym-wands" viewBox="0 0 24 24"><g fill="currentColor"><rect x="11" y="3.5" width="2" height="18.5" rx="1"/><circle cx="12" cy="3" r="1.8"/><path d="M13 8.2c2.6-.3 4.3-1.9 4.8-4.2-2.4.1-4.2 1.6-4.8 4.2z"/><path d="M11 12.6c-2.6-.3-4.3-1.9-4.8-4.2 2.4.1 4.2 1.6 4.8 4.2z"/><path d="M13 16.4c2.2-.3 3.6-1.6 4-3.5-2 .1-3.5 1.3-4 3.5z"/></g></symbol>
+  <symbol id="sym-cups" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 2.5h15c0 5.6-2.7 9.3-6.3 10.3V18h3.6v3.5H7.2V18h3.6v-5.2C7.2 11.8 4.5 8.1 4.5 2.5zM7 4.5c.4 3.6 2.4 6 5 6s4.6-2.4 5-6z"/></symbol>
+  <symbol id="sym-swords" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 .8l1.6 2.6V15h-3.2V3.4z"/><rect x="5.5" y="14.6" width="13" height="2.2" rx="1.1"/><rect x="11" y="16.8" width="2" height="4.4"/><circle cx="12" cy="22.2" r="1.5"/></g></symbol>
+  <symbol id="sym-pentacles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linejoin="round"><circle cx="12" cy="12" r="10.2" stroke-width="1.8"/><path stroke-width="1.4" d="M12 3.6 16.94 18.8 4.01 9.4h15.98L7.06 18.8z"/></g></symbol>
+  <symbol id="sym-major" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 1.5l1.9 7.2 7.6.3-6.3 4.3 2.6 7.2L12 15.8l-5.8 4.7 2.6-7.2L2.5 9l7.6-.3z"/></g></symbol>
+  <pattern id="backpat" width="12" height="12" patternUnits="userSpaceOnUse"><path class="c-back-line" d="M6 0 12 6 6 12 0 6z"/><circle class="c-back-star" cx="6" cy="6" r=".8"/></pattern>
+</svg>
+
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="SatiVision"><span class="logo" role="img" aria-label="SatiVision"></span></a>
+    <nav class="pages" aria-label="SatiVision">
+      <a href="index.html"><span data-l="th">ไพ่ทาโรต์</span><span data-l="en">Tarot</span></a>
+      <a href="destiny-matrix.html">Destiny Matrix</a>
+      <a href="numerology.html" aria-current="page"><span data-l="th">เลขศาสตร์</span><span data-l="en">Numerology</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / ภาษา"><button data-lang="th" aria-pressed="true">TH</button><button data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+  <div class="subbar"><div class="wrap">
+    <nav class="tabs" aria-label="Numerology">
+      <a href="#framework"><span data-l="th">กรอบแนวคิด</span><span data-l="en">Framework</span></a>
+      <a href="#table"><span data-l="th">ตารางเทียบ</span><span data-l="en">Quick table</span></a>
+      <a href="#digits"><span data-l="th">เลข 0–9 รายตัว</span><span data-l="en">Digits 0–9</span></a>
+      <a href="#analyzer"><span data-l="th">ดูเลขเกิน-เลขขาด</span><span data-l="en">Excess &amp; missing</span></a>
+      <a href="#protocol"><span data-l="th">ข้อปฏิบัติ</span><span data-l="en">Protocol</span></a>
+    </nav>
+  </div></div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span data-l="th">คู่มืออ้างอิงสำหรับนักพยากรณ์และผู้ให้คำปรึกษา</span><span data-l="en">A reference for readers and counsellors</span></div>
+        <h1 data-l="th"><i class="nw">อ่านรหัสตัวเลข 0–9</i> <span>ข้ามวัฒนธรรม</span></h1>
+        <h1 data-l="en">Reading the digits 0–9 <span>across cultures</span></h1>
+        <div class="goldline"></div>
+        <p data-l="th">ผสานมุมมองจาก 4 เสาหลัก ได้แก่ เลขศาสตร์สากล โหราศาสตร์ไทย-ภารตะ ความเชื่อจีน และไพ่ทาโรต์ เพื่อให้คำปรึกษาเรื่องทิศทางชีวิตอย่างสอดคล้องกัน</p>
+        <p data-l="en">Combine four pillars (Western numerology, Thai-Indian astrology, Chinese belief and tarot) so your guidance on life direction stays consistent.</p>
+        <div class="btns">
+          <a class="btn primary" href="#digits"><span data-l="th">เปิดดูเลข 0–9</span><span data-l="en">Explore the digits</span></a>
+          <a class="btn" href="#analyzer"><span data-l="th">ลองวิเคราะห์ตัวเลข</span><span data-l="en">Analyse a number</span></a>
+        </div>
+      </div>
+      <div class="fan" aria-hidden="true" style="display:grid;place-items:center">
+        <div id="heroDigits" style="font-family:var(--f-display);font-size:clamp(5rem,14vw,9.5rem);line-height:1;letter-spacing:.04em;color:#F4EAD5;text-align:center">0123<br>456789</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap stack" style="padding-top:44px; padding-bottom:72px">
+    <div class="sec" id="framework">
+      <div class="eyebrow"><span data-l="th">ส่วนที่ 1 · กรอบแนวคิด</span><span data-l="en">Part 1 · Framework</span></div>
+      <h2><span data-l="th">ให้แต่ละศาสตร์ตอบคำถามคนละข้อ ข้อมูลจะไม่ขัดแย้งกัน</span><span data-l="en">Give each tradition its own question and the readings won't contradict each other</span></h2>
+      <div class="pillars" id="pillars"></div>
+      <div class="note prose"><b data-l="th">หลักการอ่าน 2 ขั้ว</b><b data-l="en">The polarity rule</b> · <span data-l="th">ทุกตัวเลขมีทั้งด้านสว่างเมื่อพลังงานสมดุล และด้านเงาเมื่อพลังงานมากหรือน้อยเกินไป หน้าที่ของผู้อ่านคือชี้จุดสมดุล ไม่ใช่ตัดสินว่าเลขใดดีหรือร้ายแบบตายตัว</span><span data-l="en">Every digit has a light side when its energy is balanced and a shadow side when there is too much or too little of it. Your job is to point to the balance, not to declare a digit good or bad.</span></div>
+    </div>
+
+    <div class="sec" id="table">
+      <div class="eyebrow"><span data-l="th">ส่วนที่ 2 · ตารางอ้างอิงด่วน</span><span data-l="en">Part 2 · Quick reference</span></div>
+      <h2><span data-l="th">เทียบพลังงานหลักข้ามศาสตร์ในที่เดียว</span><span data-l="en">The core energies of every tradition side by side</span></h2>
+      <p class="muted prose"><span data-l="th">ใช้กวาดสายตาเทียบเคียงระหว่างให้คำปรึกษา แตะแถวเพื่อดูรายละเอียดของเลขนั้น</span><span data-l="en">Use it for a quick comparison during a consultation. Tap a row to open that digit.</span></p>
+      <div class="tbl"><table style="min-width:760px"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+    </div>
+
+    <div class="sec" id="digits">
+      <div class="eyebrow"><span data-l="th">ส่วนที่ 3 · คู่มือรายตัวเลข</span><span data-l="en">Part 3 · Digit by digit</span></div>
+      <h2><span data-l="th">เจาะลึกเลข 0 ถึง 9 สำหรับการให้คำปรึกษา</span><span data-l="en">Each digit from 0 to 9 in depth</span></h2>
+      <div class="dsel" id="dsel" role="group"></div>
+      <div class="dpanel" id="dpanel"></div>
+    </div>
+
+    <div class="sec" id="analyzer">
+      <div class="eyebrow"><span data-l="th">เครื่องมือ · เลขเกินและเลขขาด</span><span data-l="en">Tool · Excess and missing digits</span></div>
+      <h2><span data-l="th">ดูว่าชุดตัวเลขของคุณมีพลังไหนล้น และขาดอะไร</span><span data-l="en">See which energies overflow in a number set, and which are missing</span></h2>
+      <p class="muted prose"><span data-l="th">ใส่วันเกิด เบอร์โทรศัพท์ หรือเลขอะไรก็ได้ ระบบนับตัวเลข 0–9 ที่ปรากฏ เลขที่ซ้ำ 3 ครั้งขึ้นไปมักแสดงพลังงานที่ล้นจนกลายเป็นด้านเงา เลขที่ไม่ปรากฏเลยคือทักษะที่ควรฝึกเพิ่ม ใช้เป็นจุดตั้งต้นของการสนทนา ไม่ใช่คำตัดสิน</span><span data-l="en">Enter a birth date, phone number or any digits. The tool counts each digit 0–9. A digit that appears three or more times often signals energy that overflows into its shadow side. A digit that never appears marks a skill worth practising. Use it to start a conversation, not to deliver a verdict.</span></p>
+      <div class="an">
+        <div><label for="n-input" style="font-weight:600;font-size:.9rem" data-l="th">ตัวเลขที่ต้องการวิเคราะห์ (ตัวอย่าง)</label><label for="n-input" style="font-weight:600;font-size:.9rem" data-l="en">Digits to analyse (example)</label>
+          <input id="n-input" type="text" inputmode="numeric" value="23/01/1987" autocomplete="off"></div>
+        <div class="bars" id="bars" aria-label="digit counts"></div>
+        <div id="an-out" class="stack" style="gap:10px"></div>
+      </div>
+    </div>
+
+    <div class="sec" id="protocol">
+      <div class="eyebrow"><span data-l="th">ส่วนที่ 4 · ข้อปฏิบัติ</span><span data-l="en">Part 4 · Protocol</span></div>
+      <h2><span data-l="th">แนวปฏิบัติในการให้คำปรึกษาจริง</span><span data-l="en">How to apply this in a real consultation</span></h2>
+      <ol class="stepper prose" style="max-width:52rem" data-l="th">
+        <li><div><h3>อ่านตามบริบทคำถาม</h3><p class="muted">ถ้าผู้ถามถามเรื่องธุรกิจและการเงิน ให้น้ำหนักความหมายฝั่งจีนและเลขศาสตร์สากลมากขึ้น ถ้าถามเรื่องจังหวะชีวิตและอุปสรรค ให้ดึงดาวเจ้าเรือนฝั่งไทย-ภารตะมาอธิบายควบคู่กับหน้าไพ่ทาโรต์</p></div></li>
+        <li><div><h3>เลี่ยงการพยากรณ์แบบชี้ขาด</h3><p class="muted">อธิบายตัวเลขเป็น “แผนที่พลังงานและแนวโน้มพฤติกรรม” เพื่อให้ผู้ถามรู้สึกว่าตนเองมีอำนาจในการเลือกและปรับตัว</p></div></li>
+        <li><div><h3>สังเกตเลขที่ขาดและเลขที่เกิน</h3><p class="muted">ในชุดตัวเลข เช่น วันเกิดหรือเบอร์โทรศัพท์ เลขที่ปรากฏซ้ำหลายตัวมักแสดงพลังงานที่ล้นจนกลายเป็นด้านเงา ส่วนเลขที่หายไปคือทักษะที่ควรฝึกเพิ่ม</p></div></li>
+      </ol>
+      <ol class="stepper prose" style="max-width:52rem" data-l="en">
+        <li><div><h3>Read in the context of the question</h3><p class="muted">For business and money, give more weight to the Chinese and Western meanings. For life timing and obstacles, bring in the Thai-Indian ruling planet and read it alongside the tarot card.</p></div></li>
+        <li><div><h3>Avoid deterministic predictions</h3><p class="muted">Present the digits as an “energy map and behavioural tendencies” so the client feels able to choose and adapt.</p></div></li>
+        <li><div><h3>Notice missing and excess digits</h3><p class="muted">In a set of digits such as a birth date or phone number, repeated digits often show energy that overflows into the shadow side, while missing digits point to skills to practise.</p></div></li>
+      </ol>
+      <div class="note prose"><span data-l="th">เนื้อหานี้เป็นกรอบสำหรับการสะท้อนความคิดและการให้คำปรึกษา ไม่ใช่การพยากรณ์ที่แน่นอน และไม่ใช้แทนคำแนะนำของแพทย์ นักกฎหมาย หรือผู้เชี่ยวชาญด้านการเงิน</span><span data-l="en">This material is a framework for reflection and counselling, not a certain prediction, and it does not replace advice from a doctor, lawyer or financial professional.</span></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><a href="index.html" style="margin-right:14px"><span data-l="th">ไพ่ทาโรต์</span><span data-l="en">Tarot</span></a><a href="destiny-matrix.html" style="margin-right:14px">Destiny Matrix</a><br><b style="font-family:var(--f-display);color:var(--accent)">SatiVision Academy</b> · <span data-l="th">คู่มืออ้างอิงการอ่านรหัสตัวเลข 0–9 ข้ามวัฒนธรรม</span><span data-l="en">Cross-cultural reference for reading the digits 0–9</span></div></footer>
+
+<script>
+(function(){
+let LANG="th"; try{const s=localStorage.getItem("sv-lang"); if(s==="en"||s==="th") LANG=s;}catch(e){}
+const T=(a,b)=>LANG==="en"?b:a;
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+const PILLARS=[
+ {ic:"∞",t:["เลขศาสตร์สากล","Western numerology"],r:["จิตวิทยาและศักยภาพตัวตน","Psychology and inner potential"],q:["เจ้าชะตามีนิสัยพื้นฐาน วิธีคิด และแรงขับเคลื่อนภายในอย่างไร","What are the person's basic temperament, thinking style and inner drive?"]},
+ {ic:"☉",t:["โหราศาสตร์ไทย-ภารตะ","Thai-Indian astrology"],r:["จังหวะชีวิตและดาวเจ้าเรือน","Life rhythm and ruling planets"],q:["ช่วงเวลานี้เจ้าชะตากำลังเผชิญแรงกดดัน โอกาส หรือบทเรียนด้านใด","What pressure, opportunity or lesson is the person facing right now?"]},
+ {ic:"福",t:["ความเชื่อจีน","Chinese belief"],r:["พลังงานแวดล้อมและโชคลาภ","Surrounding energy and luck"],q:["พื้นที่อยู่อาศัย เบอร์ติดต่อ หรือจังหวะการลงมือทำส่งเสริมความราบรื่นมากน้อยเพียงใด","How well do the home, contact numbers and timing of action support smooth progress?"]},
+ {ic:"★",t:["ไพ่ทาโรต์","Tarot"],r:["ภาพสะท้อนจิตใต้สำนึก","A mirror of the subconscious"],q:["ภาพและสัญลักษณ์ของไพ่สะท้อนเรื่องที่อยู่ในใจเจ้าชะตาอย่างไร","What do the card images say about what is on the person's mind?"]}
+];
+const ROWS=[
+ ["0",["ศักยภาพไร้กรอบ","Limitless potential"],["ตัวขยายพลัง, ความว่าง","Amplifier, the void"],["ดาวมฤตยู (ปฏิวัติ, นวัตกรรม)","Uranus (revolution, innovation)"],["ความว่าง, วงกลมสมบูรณ์","Emptiness, the perfect circle"],"0. The Fool","major-0"],
+ ["1",["การริเริ่มและผู้นำ","Initiative and leadership"],["อิสระ, การบุกเบิก","Independence, pioneering"],["ดาวอาทิตย์ (เกียรติยศ, อัตตา)","The Sun (honour, ego)"],["หนึ่งเดียว, จุดเริ่มต้น","Oneness, the beginning"],"I. The Magician"],
+ ["2",["ความร่วมมือและสัญชาตญาณ","Cooperation and intuition"],["การทูต, ความละเอียดอ่อน","Diplomacy, sensitivity"],["ดาวจันทร์ (เสน่ห์, อารมณ์)","The Moon (charm, emotion)"],["คู่, ความสมดุล","Pair, balance"],"II. The High Priestess"],
+ ["3",["การสร้างสรรค์และขับเคลื่อน","Creativity and drive"],["การแสดงออก, รื่นรมย์","Expression, joy"],["ดาวอังคาร (กล้าลุย, แรงปะทะ)","Mars (boldness, confrontation)"],["การงอกงาม (ซาน/เซิง)","Growth (san/sheng)"],"III. The Empress"],
+ ["4",["โครงสร้างและการสื่อสาร","Structure and communication"],["วินัย, รากฐานมั่นคง","Discipline, solid foundations"],["ดาวพุธ (เจรจา, ไหวพริบ)","Mercury (negotiation, wit)"],["การจบวงจรเพื่อเริ่มใหม่","Closing a cycle to begin anew"],"IV. The Emperor"],
+ ["5",["อิสรภาพและปัญญา","Freedom and wisdom"],["การผจญภัย, ปรับตัว","Adventure, adaptability"],["ดาวพฤหัสฯ (คุณธรรม, ผู้ใหญ่)","Jupiter (virtue, elders)"],["ศูนย์กลางเบญจธาตุ","Centre of the five elements"],"V. The Hierophant"],
+ ["6",["ความรับผิดชอบและสุนทรียะ","Responsibility and aesthetics"],["ครอบครัว, การดูแล","Family, caregiving"],["ดาวศุกร์ (ความรัก, การเงิน)","Venus (love, money)"],["ราบรื่น, ไหลลื่น (ลิ่ว)","Smooth and flowing (liu)"],"VI. The Lovers"],
+ ["7",["การวิเคราะห์และความอดทน","Analysis and patience"],["จิตวิญญาณ, สันโดษ","Spirituality, solitude"],["ดาวเสาร์ (ภาระ, ระยะยาว)","Saturn (burdens, the long term)"],["พลังชีวิต, จิตวิญญาณ","Life force, spirit"],"VII. The Chariot"],
+ ["8",["อำนาจและการบริหารทรัพยากร","Power and resource management"],["ความมั่งคั่ง, กฎแห่งกรรม","Wealth, the law of karma"],["ดาวราหู (ไหวพริบ, ต่างชาติ)","Rahu (cunning, foreign ties)"],["มั่งคั่ง, รุ่งเรือง (ปา/ฟา)","Prosperity, flourishing (ba/fa)"],"VIII. Strength"],
+ ["9",["ความสำเร็จสมบูรณ์และเมตตา","Full success and compassion"],["การให้, ปัญญาญาณ","Giving, inner wisdom"],["ดาวเกตุ (ลางสังหรณ์, สิ่งศักดิ์สิทธิ์)","Ketu (premonition, the sacred)"],["ยั่งยืน, ยาวนาน (จิ่ว)","Lasting, long-enduring (jiu)"],"IX. The Hermit"]
+];
+const DIG=[
+ {t:["รหัสแห่งความว่างเปล่าและศักยภาพไร้ขีดจำกัด","The code of emptiness and limitless potential"],
+  mix:["สากลมักมองเป็นตัวขยายพลังเลขข้างเคียงและพื้นที่แห่งความเป็นไปได้ สอดคล้องกับความเชื่อจีนที่มองเป็นวงกลมแห่งความสมบูรณ์ ส่วนโหราศาสตร์ไทยแทนด้วยดาวมฤตยู (การเปลี่ยนแปลงฉับพลันและนวัตกรรม) และไพ่ The Fool ที่ก้าวเดินโดยไร้กรอบความกลัว","Western numerology sees 0 as an amplifier of neighbouring digits and a field of possibility, matching the Chinese circle of completeness. In Thai astrology it is Uranus (sudden change and innovation), and in tarot The Fool, who steps forward without fear."],
+  light:["เปิดกว้าง คิดนอกกรอบ ปรับตัวเข้ากับเทคโนโลยีหรือสิ่งใหม่ได้เร็ว มีสัญชาตญาณในการเริ่มต้นใหม่","Open-minded, thinks outside the box, adapts quickly to new technology and ideas, and has an instinct for fresh starts."],
+  shadow:["ฟุ้งซ่าน จับจด ขาดหลักยึด หรือรู้สึกเคว้งคว้างไม่มั่นคงในชีวิต","Scattered, restless, lacking an anchor, or feeling adrift and unstable."],
+  guide:["แนะนำให้ใช้พื้นที่ว่างนี้ทดลองสิ่งใหม่โดยวางกรอบเวลาหรือเป้าหมายย่อยกำกับไว้ เพื่อไม่ให้หลุดลอยจนเกินไป","Suggest using this open space to experiment, with a time frame or small goals so things don't drift too far."],
+  ask:["หากตัดข้อจำกัดเดิม ๆ ออกไป อะไรคือสิ่งใหม่ที่คุณอยากทดลองทำเป็นอันดับแรก","If you set aside your usual limits, what is the first new thing you would want to try?"]},
+ {t:["รหัสแห่งผู้นำและการก่อร่างสร้างตัว","The code of leadership and self-made beginnings"],
+  mix:["พลังงานหยางบริสุทธิ์ของการเริ่มต้น (จีน) การพึ่งพาตนเอง (สากล) เกียรติยศและศักดิ์ศรีจากดาวอาทิตย์ (ไทย) รวมถึงพลังการเสกสร้างสิ่งต่าง ๆ ให้เป็นจริงของไพ่ The Magician","Pure yang energy of beginnings (Chinese), self-reliance (Western), the honour and dignity of the Sun (Thai), and the power to make things real, as in The Magician."],
+  light:["กล้าตัดสินใจ เด็ดขาด มีภาวะผู้นำ สร้างมาตรฐานใหม่ด้วยตัวเองได้","Decisive and firm, a natural leader who can set new standards on their own."],
+  shadow:["อีโก้สูง ดื้อรั้น ไม่ยอมฟังใคร หรือแบกรับทุกอย่างไว้คนเดียวจนโดดเดี่ยว","A big ego, stubbornness, not listening, or carrying everything alone until isolated."],
+  guide:["สนับสนุนให้กล้าตัดสินใจในเรื่องที่ลังเล พร้อมเตือนให้เปิดพื้นที่รับฟังมุมมองของคนรอบข้างเพื่อลดแรงเสียดทาน","Encourage them to decide on what they hesitate over, and to make room for other people's views to reduce friction."],
+  ask:["เรื่องใดในตอนนี้ที่คุณกำลังรอการอนุมัติจากคนอื่น ทั้งที่คุณสามารถตัดสินใจเริ่มได้ด้วยตัวเอง","What are you waiting for someone else to approve right now, when you could simply decide to start?"]},
+ {t:["รหัสแห่งความสมดุลและพลังแห่งความร่วมมือ","The code of balance and the power of cooperation"],
+  mix:["พลังงานหยินที่เน้นความเป็นคู่และสมดุล (จีน) การประสานงานและการทูต (สากล) ความอ่อนโยนและเสน่ห์ของดาวจันทร์ (ไทย) ผสานกับปัญญาญาณลึกซึ้งของไพ่ The High Priestess","Yin energy of pairing and balance (Chinese), coordination and diplomacy (Western), the gentleness and charm of the Moon (Thai), joined with the deep intuition of The High Priestess."],
+  light:["เข้าอกเข้าใจผู้อื่น รับฟังเก่ง เจรจาประนีประนอมได้ดี มีลางสังหรณ์แม่นยำ","Empathetic, a good listener, skilled at compromise, with accurate hunches."],
+  shadow:["ลังเลตัดสินใจยาก อ่อนไหวตามอารมณ์คนอื่น หรือยอมเสียสละตัวเองมากเกินไปจนเสียขอบเขต","Indecisive, swayed by other people's moods, or self-sacrificing to the point of losing boundaries."],
+  guide:["ชี้ให้เห็นว่าจุดแข็งของเขาคือการสร้างพันธมิตรและงานเบื้องหลัง แต่ต้องฝึกตั้งขอบเขต (Boundaries) ที่ชัดเจน","Point out that their strength is building alliances and working behind the scenes, and that they need to practise clear boundaries."],
+  ask:["คุณกำลังตอบตกลงในเรื่องนี้เพราะต้องการความร่วมมือ หรือเพราะเกรงใจจนไม่กล้าปฏิเสธ","Are you saying yes to this because you want to cooperate, or because you feel too polite to refuse?"]},
+ {t:["รหัสแห่งการสร้างสรรค์และพลังขับเคลื่อน","The code of creativity and drive"],
+  mix:["ความเชื่อจีนมองเป็นเลขแห่งการเติบโตงอกงาม (พ้องเสียงคำว่า “เกิด”) สากลเน้นการสื่อสารและความคิดสร้างสรรค์ ไพ่ The Empress สะท้อนความอุดมสมบูรณ์ ขณะที่โหราศาสตร์ไทยเป็นดาวอังคารที่เติมพลังความกล้าลุยและลงมือทำทันที","Chinese belief sees 3 as growth (it sounds like the word for “birth”), Western numerology stresses communication and creativity, The Empress reflects abundance, and in Thai astrology Mars adds courage and instant action."],
+  light:["มีไอเดียสดใหม่ สื่อสารดึงดูดใจ มีพลังขับเคลื่อนสูง กล้าลงมือทำจริง","Fresh ideas, engaging communication, high drive and the courage to act."],
+  shadow:["ใจร้อน หงุดหงิดง่าย ทำหลายอย่างพร้อมกันจนไม่สำเร็จสักด้าน หรือใช้คำพูดรุนแรงโดยไม่ตั้งใจ","Impatient, easily irritated, doing many things at once and finishing none, or speaking harshly without meaning to."],
+  guide:["กระตุ้นให้นำไอเดียออกมาสื่อสารหรือสร้างผลงานเป็นรูปธรรม พร้อมจัดลำดับความสำคัญทีละโปรเจกต์","Encourage them to turn ideas into something communicated or made, and to prioritise one project at a time."],
+  ask:["ในบรรดาไอเดียทั้งหมดที่มีตอนนี้ ชิ้นไหนที่คุณสามารถลงมือทำให้เสร็จได้ภายในสัปดาห์นี้","Of all the ideas you have now, which one could you finish this week?"]},
+ {t:["รหัสแห่งรากฐาน โครงสร้าง และการสื่อสาร","The code of foundations, structure and communication"],
+  mix:["ตะวันตกและไพ่ The Emperor มองเป็นความมั่นคง มีระบบระเบียบและกฎเกณฑ์ โหราศาสตร์ไทยแทนด้วยดาวพุธแห่งปัญญาและการเจรจาค้าขาย ส่วนความเชื่อจีนระวังเรื่องการพ้องเสียงกับความตาย ซึ่งในเชิงปรัชญาหมายถึงการจบวงจรเก่าเพื่อจัดระเบียบใหม่","The West and The Emperor see stability, order and rules. Thai astrology assigns Mercury, the planet of intellect and trade. Chinese belief is wary because 4 sounds like the word for death, which philosophically means closing an old cycle to reorganise."],
+  light:["รอบคอบ วางแผนเก่ง สื่อสารมีหลักการ สร้างระบบงานที่ยั่งยืนได้","Careful, a strong planner, principled in communication, able to build lasting systems."],
+  shadow:["ยึดติดกฎเกณฑ์จนขาดความยืดหยุ่น คิดมากวิตกกังวล หรือสื่อสารตรงเกินไปจนดูแข็งกระด้าง","Clings to rules and loses flexibility, overthinks and worries, or communicates so bluntly that it sounds harsh."],
+  guide:["แนะนำให้ใช้ทักษะการวางระบบและการเก็บข้อมูลมาช่วยลดความกังวล และเปิดช่องว่างให้ความยืดหยุ่นบ้าง","Suggest using their skill with systems and data to ease worry, and leaving some room for flexibility."],
+  ask:["กฎเกณฑ์หรือแผนการข้อไหนที่เคยช่วยคุณในอดีต แต่ตอนนี้กำลังกลายเป็นกรอบที่รัดตัวคุณเกินไป","Which rule or plan helped you in the past but is now confining you?"]},
+ {t:["รหัสแห่งอิสรภาพ ปัญญา และการปรับตัว","The code of freedom, wisdom and adaptability"],
+  mix:["ตะวันตกมองเป็นอิสระ การเดินทาง และการเปลี่ยนแปลง ส่วนไทย (ดาวพฤหัสบดี) และจีน (จุดศูนย์กลางธาตุทั้ง 5) มองเป็นปัญญา คุณธรรม และความสมดุล สอดรับกับไพ่ The Hierophant ที่เชื่อมโยงการเรียนรู้และหลักการชีวิต","The West sees freedom, travel and change. Thai astrology (Jupiter) and Chinese belief (the centre of the five elements) see wisdom, virtue and balance, in line with The Hierophant, which links learning and life principles."],
+  light:["เรียนรู้ไว ปรับตัวเก่ง มีเหตุผลและคุณธรรม มองเห็นภาพรวมและทางออกที่หลากหลาย","Learns fast, adapts well, reasonable and principled, sees the big picture and many ways out."],
+  shadow:["เบื่อง่าย ขาดความสม่ำเสมอ หรือยึดมั่นในหลักการของตัวเองจนกลายเป็นคนเจ้ากี้เจ้าการ","Bores easily, lacks consistency, or holds so tightly to their principles that they become bossy."],
+  guide:["ส่งเสริมให้เรียนรู้ศาสตร์ใหม่ ๆ หรือเดินทางเปลี่ยนบรรยากาศเพื่อจุดประกายความคิด โดยวางหลักยึดทางคุณธรรมเป็นเข็มทิศ","Encourage learning new subjects or travelling for a change of scene to spark ideas, with moral principles as a compass."],
+  ask:["บทเรียนสำคัญที่สุดที่คุณได้เรียนรู้จากความเปลี่ยนแปลงครั้งล่าสุดคืออะไร","What is the most important lesson you took from your most recent change?"]},
+ {t:["รหัสแห่งความรับผิดชอบ เสน่ห์ และความอุดมสมบูรณ์","The code of responsibility, charm and abundance"],
+  mix:["เลขแห่งความราบรื่นไหลลื่นในความเชื่อจีน สอดคล้องกับดาวศุกร์ของไทยที่เด่นเรื่องความรัก ศิลปะ และความมั่งคั่ง รวมถึงเลขศาสตร์สากลและไพ่ The Lovers ที่เน้นความรับผิดชอบต่อครอบครัว การเลือก และความกลมกลืน","The number of smooth flow in Chinese belief, matching Thai Venus, strong in love, art and wealth, along with Western numerology and The Lovers, which stress responsibility to family, choice and harmony."],
+  light:["มีเสน่ห์ รสนิยมดี ดูแลเอาใจใส่ผู้อื่นเก่ง สร้างบรรยากาศที่อบอุ่นและดึงดูดโอกาสทางการเงิน","Charming, refined taste, good at caring for others, creates a warm atmosphere and attracts financial opportunity."],
+  shadow:["คาดหวังความสมบูรณ์แบบ (Perfectionism) แบกภาระปัญหาของคนอื่นไว้ทั้งหมด หรือใช้จ่ายตามอารมณ์","Perfectionism, carrying everyone else's problems, or spending on impulse."],
+  guide:["เตือนให้แบ่งพลังกลับมาดูแลความสุขและคุณค่าของตัวเองในสัดส่วนที่เท่ากับการดูแลคนรอบข้าง","Remind them to give as much energy to their own happiness and worth as they give to the people around them."],
+  ask:["วันนี้คุณได้แบ่งเวลาและพลังงานกลับมาดูแลความต้องการของตัวเองมากน้อยแค่ไหน","How much time and energy did you give to your own needs today?"]},
+ {t:["รหัสแห่งปัญญาเชิงลึก ความอดทน และการค้นหาความจริง","The code of deep insight, patience and the search for truth"],
+  mix:["สากลและจีนมองเป็นเลขแห่งจิตวิญญาณและการตกผลึกทางปัญญา โหราศาสตร์ไทยคือดาวเสาร์ที่หมายถึงความอดทน ภาระหน้าที่ และความสำเร็จระยะยาว ส่วนไพ่ The Chariot คือชัยชนะที่เกิดจากการควบคุมวินัยและจิตใจตนเอง","Western and Chinese traditions see spirit and distilled wisdom. Thai astrology gives Saturn: patience, duty and long-term success. The Chariot is victory won through discipline and self-mastery."],
+  light:["วิเคราะห์ลึกซึ้ง มีความเชี่ยวชาญเฉพาะทาง อดทนสูง ไม่ยอมแพ้ต่ออุปสรรคง่าย ๆ","Analyses deeply, has specialised expertise, very patient, and does not give up easily."],
+  shadow:["เก็บตัว สันโดษเกินไป มองโลกในแง่ร้าย แบกรับความเครียดสะสมไว้เงียบ ๆ","Withdrawn, too solitary, pessimistic, silently carrying accumulated stress."],
+  guide:["ให้กำลังใจว่าเส้นทางของเลข 7 มักเห็นผลช้าแต่มั่นคง แนะนำให้จัดเวลาอยู่กับตัวเองเพื่อทบทวนความคิดอย่างมีคุณภาพ","Reassure them that the path of 7 usually shows results slowly but steadily, and suggest setting aside quality time alone to reflect."],
+  ask:["ความสำเร็จระยะยาวที่คุณกำลังสร้างอยู่ ต้องอาศัยความอดทนและการวางแผนในจุดไหนเป็นพิเศษ","Where does the long-term success you are building call for extra patience and planning?"]},
+ {t:["รหัสแห่งอำนาจ ความมั่งคั่ง และการบริหารจัดการ","The code of power, wealth and management"],
+  mix:["เลขมงคลสูงสุดด้านความมั่งคั่งของจีน (ปา/ฟา) และสัญลักษณ์ Infinity ในสากลที่สื่อถึงการหมุนเวียนของทรัพยากรและกฎแห่งกรรม ในไทยคือดาวราหูที่เด่นเรื่องไหวพริบ งานออนไลน์ และต่างชาติ ผสานกับไพ่ Strength ที่ใช้ความนิ่งสยบความเคลื่อนไหว","The most auspicious number for wealth in Chinese belief (ba/fa), and in the West the infinity symbol of circulating resources and karma. In Thailand it is Rahu, known for wit, online work and foreign ties, joined with Strength, which tames movement with stillness."],
+  light:["บริหารจัดการเก่ง มองเห็นโอกาสทางธุรกิจ กล้าคิดใหญ่ มีพลังดึงดูดความสำเร็จทางวัตถุ","Strong manager, spots business opportunities, thinks big, and attracts material success."],
+  shadow:["ลุ่มหลงในอำนาจหรือเงินตรา ใช้อารมณ์ควบคุมผู้อื่น หรือเครียดจากการแบกรับความคาดหวังสูง","Obsessed with power or money, uses emotion to control others, or stressed by carrying high expectations."],
+  guide:["แนะนำให้ใช้ไหวพริบและกลยุทธ์ควบคู่กับความโปร่งใส เพราะพลังงานเลข 8 สะท้อนผลลัพธ์กลับคืนอย่างรวดเร็วเสมอ","Advise pairing wit and strategy with transparency, because the energy of 8 returns results quickly."],
+  ask:["คุณกำลังใช้ทรัพยากรและอำนาจที่มีอยู่เพื่อสร้างความมั่นคงระยะยาวในรูปแบบใด","How are you using the resources and power you have to build long-term security?"]},
+ {t:["รหัสแห่งความสำเร็จสมบูรณ์ เมตตา และการส่งต่อ","The code of completion, compassion and passing on"],
+  mix:["ตัวเลขสูงสุดของหลักหน่วยที่สื่อถึงความยั่งยืนและจักรพรรดิ (จีน) การปิดจบวงจรเพื่อยกระดับจิตวิญญาณ (สากล) พลังงานสิ่งศักดิ์สิทธิ์และลางสังหรณ์จากดาวเกตุ (ไทย) รวมถึงปัญญาญาณและการส่องแสงนำทางของไพ่ The Hermit","The highest single digit, linked to endurance and the emperor (Chinese), closing a cycle to raise the spirit (Western), sacred energy and premonition from Ketu (Thai), and the guiding lantern of The Hermit."],
+  light:["มีเมตตา มองการณ์ไกล เข้าใจสัจธรรมชีวิต สามารถถ่ายทอดประสบการณ์เป็นแรงบันดาลใจให้ผู้อื่นได้","Compassionate, far-sighted, understands life's truths, able to turn experience into inspiration for others."],
+  shadow:["ยึดติดกับอดีต ปล่อยวางไม่ลง คาดหวังให้โลกเป็นไปตามอุดมคติจนผิดหวัง","Clings to the past, cannot let go, and expects the world to match their ideals until disappointed."],
+  guide:["ชี้ให้เห็นว่านี่คือจังหวะของการสะสางสิ่งเก่าที่หมดหน้าที่แล้ว เพื่อส่งต่อคุณค่าและความรู้สู่สังคมในวงกว้าง","Show that this is the time to clear away what has served its purpose and to pass its value and knowledge on more widely."],
+  ask:["มีเรื่องราวหรือความสัมพันธ์ใดที่ถึงเวลาที่คุณควรปล่อยวาง เพื่อให้พื้นที่กับบทใหม่ของชีวิต","Is there a story or relationship it is time to let go of, to make room for a new chapter?"]}
+];
+const HEAD=[["เลข","Digit"],["คีย์เวิร์ดแก่นพลังงาน","Core keyword"],["สากล (Pythagorean)","Western (Pythagorean)"],["ไทย / ภารตะ","Thai / Indian"],["จีน / ฮวงจุ้ย","Chinese / feng shui"],["ทาโรต์ (Major Arcana)","Tarot (Major Arcana)"]];
+
+let sel=1, text="23/01/1987";
+function renderStatic(){
+  document.documentElement.lang=LANG;
+  document.title=T("SatiVision เลขศาสตร์ 0–9","SatiVision Numerology 0–9");
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+  document.getElementById("pillars").innerHTML=PILLARS.map(p=>`<div class="pillar"><span class="ic" aria-hidden="true">${p.ic}</span><h3>${T(...p.t)}</h3><p class="muted" style="font-weight:600;font-size:.9rem">${T(...p.r)}</p><p class="q">“${T(...p.q)}”</p></div>`).join("");
+  document.getElementById("thead").innerHTML=HEAD.map(h=>`<th>${T(...h)}</th>`).join("");
+  document.getElementById("tbody").innerHTML=ROWS.map((r,i)=>`<tr data-d="${i}" style="cursor:pointer"><td><b style="font-family:var(--f-display);font-size:1.2rem;color:var(--accent)">${r[0]}</b></td><td>${T(...r[1])}</td><td>${T(...r[2])}</td><td>${T(...r[3])}</td><td>${T(...r[4])}</td><td>${r[5]}</td></tr>`).join("");
+}
+function counts(){const c=Array(10).fill(0); for(const ch of text){ if(ch>="0"&&ch<="9") c[+ch]++; } return c;}
+function renderDigits(){
+  const c=counts(), any=c.some(x=>x>0);
+  document.getElementById("dsel").setAttribute("aria-label",T("เลือกตัวเลข","Choose a digit"));
+  document.getElementById("dsel").innerHTML=DIG.map((_,i)=>`<button data-d="${i}" aria-pressed="${i===sel}" aria-label="${i}">${i}${any&&c[i]>=3?`<i class="ex">${T("เกิน","excess")}</i>`:""}${any&&c[i]===0?`<i class="ms">${T("ขาด","missing")}</i>`:""}</button>`).join("");
+  const d=DIG[sel], r=ROWS[sel];
+  document.getElementById("dpanel").innerHTML=`<div class="side"><div class="big" aria-hidden="true">${sel}</div><span class="chip" style="cursor:default">${esc(r[5])}</span><div class="muted" style="font-size:.88rem">${T(...r[1])}</div></div>
+  <div class="body"><h3 style="font-size:1.4rem">${T(...d.t)}</h3>
+   <div class="blk2"><h4>${T("การผสานศาสตร์","HOW THE TRADITIONS BLEND")}</h4><p>${T(d.mix[0],d.mix[1])}</p></div>
+   <div class="two-col"><div class="lt"><h4>${T("ด้านสว่าง","LIGHT SIDE")}</h4><p>${T(d.light[0],d.light[1])}</p></div><div class="sh"><h4>${T("ด้านเงา","SHADOW SIDE")}</h4><p>${T(d.shadow[0],d.shadow[1])}</p></div></div>
+   <div class="blk2"><h4>${T("แนวทางให้คำปรึกษา","COUNSELLING APPROACH")}</h4><p>${T(d.guide[0],d.guide[1])}</p></div>
+   <div class="ask"><b style="font-style:normal;font-size:.78rem;letter-spacing:.1em;color:var(--brass);display:block;margin-bottom:2px">${T("คำถามชวนคิด","A QUESTION TO REFLECT ON")}</b>“${T(d.ask[0],d.ask[1])}”</div></div>`;
+}
+function renderAnalyzer(){
+  const c=counts(), any=c.some(x=>x>0), mx=Math.max(1,...c);
+  document.getElementById("bars").innerHTML=c.map((n,i)=>`<div class="bar${any&&n>=3?" ex":""}${any&&n===0?" ms":""}"><b>${n}</b><div style="height:${Math.round(n/mx*100)}%"></div><small>${i}</small></div>`).join("");
+  const ex=c.map((n,i)=>n>=3?i:-1).filter(i=>i>=0), ms=c.map((n,i)=>n===0?i:-1).filter(i=>i>=0);
+  const chips=a=>a.map(i=>`<button class="chip" data-d="${i}">${i}</button>`).join(" ");
+  document.getElementById("an-out").innerHTML = !any ? `<p class="muted">${T("ใส่ตัวเลขอย่างน้อยหนึ่งตัวเพื่อเริ่มวิเคราะห์","Enter at least one digit to start.")}</p>` :
+   `<div><b>${T("เลขที่ล้น (ซ้ำ 3 ครั้งขึ้นไป)","Overflowing digits (3 or more times)")}</b><div class="chips" style="margin-top:6px">${ex.length?chips(ex):`<span class="muted">${T("ไม่มี","None")}</span>`}</div></div>
+    <div><b>${T("เลขที่ขาด (ไม่ปรากฏเลย)","Missing digits (never appear)")}</b><div class="chips" style="margin-top:6px">${ms.length?chips(ms):`<span class="muted">${T("ไม่มี","None")}</span>`}</div></div>
+    <p class="muted" style="font-size:.92rem">${T("แตะตัวเลขเพื่อดูด้านสว่าง ด้านเงา และแนวทางของเลขนั้น","Tap a digit to see its light side, shadow side and guidance.")}</p>`;
+}
+function pick(i){sel=i; renderDigits();}
+function all(){renderStatic(); renderDigits(); renderAnalyzer();}
+document.addEventListener("click",e=>{
+  const l=e.target.closest(".lang [data-lang]"); if(l){ if(l.dataset.lang!==LANG){LANG=l.dataset.lang; try{localStorage.setItem("sv-lang",LANG)}catch(x){} all();} return;}
+  const b=e.target.closest("[data-d]"); if(!b) return; pick(+b.dataset.d);
+  if(b.tagName==="TR"||b.closest("#an-out")){document.getElementById("digits").scrollIntoView({behavior:"smooth",block:"start"});}
+});
+document.getElementById("n-input").addEventListener("input",e=>{text=e.target.value; renderDigits(); renderAnalyzer();});
+all();
+})();
+</script>
+
+</body></html>

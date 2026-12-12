@@ -99,6 +99,14 @@
       transform: scale(1.12);
       filter: drop-shadow(0 4px 8px rgba(19, 27, 46, 0.25));
     }
+      :root[lang="en"] [data-l="th"], :root:not([lang="en"]) [data-l="en"] { display: none !important; }
+    .gp { display:flex; flex-wrap:wrap; gap:4px; }
+    .gp a { padding:6px 14px; border-radius:999px; font-size:.8rem; font-weight:500; color:rgba(244,236,247,.78); text-decoration:none; border:1px solid transparent; transition:background .2s; }
+    .gp a:hover { color:#fff; background:rgba(255,255,255,.08); }
+    .gp a[aria-current="page"] { background:#C9A45C; color:#1E0A26; font-weight:600; }
+    .langt { display:inline-flex; border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:2px; }
+    .langt button { border:0; background:transparent; padding:4px 10px; border-radius:999px; cursor:pointer; font-size:.75rem; font-weight:600; color:rgba(244,236,247,.8); letter-spacing:.04em; }
+    .langt button[aria-pressed="true"] { background:#F4ECF7; color:#2A1544; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-gold/30 selection:text-midnight">
@@ -106,23 +114,19 @@
   <!-- Sticky Top Navigation -->
   <header class="sticky top-0 z-50 sv-head text-ivory border-b border-gold/25 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-3">
-        <button onclick="switchTab('curriculum')" class="flex items-center gap-3 text-left focus:outline-none" aria-label="SatiVision Destiny Matrix">
-          <span class="sv-logo h-6 sm:h-7" role="img" aria-label="SatiVision"></span>
-          <span class="text-[11px] text-ivory/70 tracking-wide border-l border-white/20 pl-3 leading-tight">Destiny Matrix<br>Academy &amp; Lab</span>
-        </button>
-        <nav class="hidden md:flex items-center gap-1" id="desktop-nav"></nav>
-        <div class="flex items-center gap-2">
-          <a href="index.html" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full border border-white/25 text-xs font-medium text-ivory/90 hover:bg-white/10 transition">ตำราไพ่ทาโรต์</a>
-          <button onclick="switchTab('calculator')" class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-midnight text-xs font-semibold hover:bg-goldLight transition shadow-sm">
-            <span>คำนวณผังของฉัน</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </button>
-        </div>
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5">
+        <a href="index.html" class="flex items-center gap-3" aria-label="SatiVision"><span class="sv-logo h-6 sm:h-7" role="img" aria-label="SatiVision"></span></a>
+        <nav class="gp order-3 sm:order-2 w-full sm:w-auto" aria-label="SatiVision">
+          <a href="index.html"><span data-l="th">ไพ่ทาโรต์</span><span data-l="en">Tarot</span></a>
+          <a href="destiny-matrix.html" aria-current="page">Destiny Matrix</a>
+          <a href="numerology.html"><span data-l="th">เลขศาสตร์</span><span data-l="en">Numerology</span></a>
+        </nav>
+        <div class="langt order-2 sm:order-3" role="group" aria-label="Language / ภาษา"><button data-lang="th" aria-pressed="true" onclick="setLang('th')">TH</button><button data-lang="en" aria-pressed="false" onclick="setLang('en')">EN</button></div>
       </div>
     </div>
-    <div class="md:hidden border-t border-gold/15 bg-black/20 overflow-x-auto no-scrollbar">
-      <div class="flex items-center gap-1 px-3 py-2 w-max" id="mobile-nav"></div>
+    <div class="border-t border-gold/15 bg-black/20 overflow-x-auto no-scrollbar">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8"><div class="hidden md:flex items-center gap-1 py-2" id="desktop-nav"></div>
+      <div class="md:hidden flex items-center gap-1 py-2 w-max" id="mobile-nav"></div></div>
     </div>
   </header>
 
@@ -145,20 +149,20 @@
         <div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full bg-lavender/10 blur-3xl pointer-events-none"></div>
         <div class="relative z-10 max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-medium mb-4">
-            <span>หลักสูตรฉบับสมบูรณ์ • Level 1–4</span>
+            <span><span data-l="th">หลักสูตรฉบับสมบูรณ์ • Level 1–4</span><span data-l="en">Complete curriculum • Levels 1–4</span></span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug mb-3">
-            เรียนรู้ศาสตร์ <span class="font-serif text-gold font-semibold italic">Destiny Matrix</span><br class="hidden sm:inline"> จากผู้เริ่มต้นสู่ระดับผู้เชี่ยวชาญ
+            <span data-l="th">เรียนรู้ศาสตร์ <span class="font-serif text-gold font-semibold italic">Destiny Matrix</span><br class="hidden sm:inline"> จากผู้เริ่มต้นสู่ระดับผู้เชี่ยวชาญ</span><span data-l="en">Learn the <span class="font-serif text-gold font-semibold italic">Destiny Matrix</span><br class="hidden sm:inline"> from beginner to expert level</span>
           </h1>
           <p class="text-ivory/80 text-sm sm:text-base leading-relaxed mb-6">
-            ถอดรหัสพลังงาน 22 ประการในวันเกิด เปลี่ยนพลังงานด้านลบให้เป็นด้านบวกผ่านความเข้าใจตนเอง การคำนวณผังจริง และการวิเคราะห์เชื่อมโยงระดับลึก
+            <span data-l="th">ถอดรหัสพลังงาน 22 ประการในวันเกิด เปลี่ยนพลังงานด้านลบให้เป็นด้านบวกผ่านความเข้าใจตนเอง การคำนวณผังจริง และการวิเคราะห์เชื่อมโยงระดับลึก</span><span data-l="en">Decode the 22 energies in your birth date and turn their shadow side into strength through self-understanding, real chart calculation and deeper connected analysis.</span>
           </p>
           <div class="flex flex-wrap gap-3">
             <button onclick="switchTab('calculator')" class="px-5 py-2.5 rounded-xl bg-gold text-midnight font-semibold text-sm hover:bg-goldLight transition shadow-sm">
-              ลองคำนวณผังวันเกิด
+              <span data-l="th">ลองคำนวณผังวันเกิด</span><span data-l="en">Calculate your birth chart</span>
             </button>
             <button onclick="switchTab('practice')" class="px-5 py-2.5 rounded-xl bg-white/10 text-ivory border border-white/20 font-medium text-sm hover:bg-white/15 transition">
-              เข้าสู่โหมดฝึกปฏิบัติ &amp; แบบทดสอบ
+              <span data-l="th">เข้าสู่โหมดฝึกปฏิบัติ &amp; แบบทดสอบ</span><span data-l="en">Go to practice mode &amp; quiz</span>
             </button>
           </div>
         </div>
@@ -168,23 +172,23 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7" id="level-tabs">
         <button onclick="switchLevel(1)" data-level="1" class="level-btn text-left p-4 rounded-2xl border transition">
           <div class="font-serif text-xs uppercase tracking-widest opacity-70">Level 01</div>
-          <div class="font-semibold text-sm sm:text-base mt-0.5">ปูพื้นฐาน &amp; ปรัชญา</div>
-          <div class="text-xs opacity-70 mt-1">ที่มา กฎ 2 ข้อ และคำนวณมือ</div>
+          <div class="font-semibold text-sm sm:text-base mt-0.5"><span data-l="th">ปูพื้นฐาน &amp; ปรัชญา</span><span data-l="en">Foundations &amp; Philosophy</span></div>
+          <div class="text-xs opacity-70 mt-1"><span data-l="th">ที่มา กฎ 2 ข้อ และคำนวณมือ</span><span data-l="en">Origins, the 2 rules and manual calculation</span></div>
         </button>
         <button onclick="switchLevel(2)" data-level="2" class="level-btn text-left p-4 rounded-2xl border transition">
           <div class="font-serif text-xs uppercase tracking-widest opacity-70">Level 02</div>
-          <div class="font-semibold text-sm sm:text-base mt-0.5">โครงสร้าง &amp; 11 โซน</div>
-          <div class="text-xs opacity-70 mt-1">สี่เหลี่ยมซ้อนกันและตำแหน่งผัง</div>
+          <div class="font-semibold text-sm sm:text-base mt-0.5"><span data-l="th">โครงสร้าง &amp; 11 โซน</span><span data-l="en">Structure &amp; 11 Zones</span></div>
+          <div class="text-xs opacity-70 mt-1"><span data-l="th">สี่เหลี่ยมซ้อนกันและตำแหน่งผัง</span><span data-l="en">Nested squares and chart positions</span></div>
         </button>
         <button onclick="switchLevel(3)" data-level="3" class="level-btn text-left p-4 rounded-2xl border transition">
           <div class="font-serif text-xs uppercase tracking-widest opacity-70">Level 03</div>
-          <div class="font-semibold text-sm sm:text-base mt-0.5">เป้าหมายชีวิต &amp; จักระ</div>
-          <div class="text-xs opacity-70 mt-1">4 เป้าหมายชีวิต &amp; สุขภาพ 7 จักระ</div>
+          <div class="font-semibold text-sm sm:text-base mt-0.5"><span data-l="th">เป้าหมายชีวิต &amp; จักระ</span><span data-l="en">Life Purposes &amp; Chakras</span></div>
+          <div class="text-xs opacity-70 mt-1"><span data-l="th">4 เป้าหมายชีวิต &amp; สุขภาพ 7 จักระ</span><span data-l="en">4 life purposes &amp; health through the 7 chakras</span></div>
         </button>
         <button onclick="switchLevel(4)" data-level="4" class="level-btn text-left p-4 rounded-2xl border transition">
           <div class="font-serif text-xs uppercase tracking-widest opacity-70">Level 04</div>
-          <div class="font-semibold text-sm sm:text-base mt-0.5">บูรณาการขั้นสูง</div>
-          <div class="text-xs opacity-70 mt-1">Domino Effect &amp; การให้คำปรึกษา</div>
+          <div class="font-semibold text-sm sm:text-base mt-0.5"><span data-l="th">บูรณาการขั้นสูง</span><span data-l="en">Advanced Integration</span></div>
+          <div class="text-xs opacity-70 mt-1"><span data-l="th">Domino Effect &amp; การให้คำปรึกษา</span><span data-l="en">Domino Effect &amp; consulting practice</span></div>
         </button>
       </div>
 
@@ -200,41 +204,41 @@
     <section id="tab-calculator" class="tab-panel hidden animate-fade-in">
       <div class="mb-6">
         <span class="font-serif text-goldDark uppercase tracking-widest text-xs font-semibold">Interactive Chart Generator</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-midnight mt-1">เครื่องคำนวณและสร้างผัง Destiny Matrix</h2>
-        <p class="text-sm text-midnight/70 mt-1">กรอกวัน/เดือน/ปีเกิด (รองรับทั้ง ค.ศ. และ พ.ศ. โดยแปลง พ.ศ. เป็น ค.ศ. ให้อัตโนมัติ) เพื่อสร้างผังแปดเหลี่ยมและดูคำแปลครบทุกโซน</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-midnight mt-1"><span data-l="th">เครื่องคำนวณและสร้างผัง Destiny Matrix</span><span data-l="en">Destiny Matrix Calculator &amp; Chart Generator</span></h2>
+        <p class="text-sm text-midnight/70 mt-1"><span data-l="th">กรอกวัน/เดือน/ปีเกิด (รองรับทั้ง ค.ศ. และ พ.ศ. โดยแปลง พ.ศ. เป็น ค.ศ. ให้อัตโนมัติ) เพื่อสร้างผังแปดเหลี่ยมและดูคำแปลครบทุกโซน</span><span data-l="en">Enter your day, month and year of birth (CE or BE; BE years are converted to CE automatically) to generate the octagram chart and read every zone.</span></p>
       </div>
 
       <!-- Input Bar -->
       <div class="bg-white rounded-2xl border border-gold/25 p-5 sm:p-6 shadow-sm mb-8">
         <form id="calc-form" onsubmit="handleCalculate(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
           <div>
-            <label class="block text-xs font-semibold text-midnight/70 mb-1.5">วันเกิด (1–31)</label>
+            <label class="block text-xs font-semibold text-midnight/70 mb-1.5"><span data-l="th">วันเกิด (1–31)</span><span data-l="en">Day of birth (1–31)</span></label>
             <input type="number" id="input-day" min="1" max="31" value="23" required class="w-full px-4 py-2.5 rounded-xl border border-midnight/15 bg-ivory focus:outline-none focus:border-gold text-midnight font-medium">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-midnight/70 mb-1.5">เดือนเกิด (1–12)</label>
+            <label class="block text-xs font-semibold text-midnight/70 mb-1.5"><span data-l="th">เดือนเกิด (1–12)</span><span data-l="en">Month of birth (1–12)</span></label>
             <select id="input-month" class="w-full px-4 py-2.5 rounded-xl border border-midnight/15 bg-ivory focus:outline-none focus:border-gold text-midnight font-medium">
-              <option value="1" selected>1 - มกราคม</option>
-              <option value="2">2 - กุมภาพันธ์</option>
-              <option value="3">3 - มีนาคม</option>
-              <option value="4">4 - เมษายน</option>
-              <option value="5">5 - พฤษภาคม</option>
-              <option value="6">6 - มิถุนายน</option>
-              <option value="7">7 - กรกฎาคม</option>
-              <option value="8">8 - สิงหาคม</option>
-              <option value="9">9 - กันยายน</option>
-              <option value="10">10 - ตุลาคม</option>
-              <option value="11">11 - พฤศจิกายน</option>
-              <option value="12">12 - ธันวาคม</option>
+              <option value="1" selected data-th="1 - มกราคม" data-en="1 - January">1 - มกราคม</option>
+              <option value="2" data-th="2 - กุมภาพันธ์" data-en="2 - February">2 - กุมภาพันธ์</option>
+              <option value="3" data-th="3 - มีนาคม" data-en="3 - March">3 - มีนาคม</option>
+              <option value="4" data-th="4 - เมษายน" data-en="4 - April">4 - เมษายน</option>
+              <option value="5" data-th="5 - พฤษภาคม" data-en="5 - May">5 - พฤษภาคม</option>
+              <option value="6" data-th="6 - มิถุนายน" data-en="6 - June">6 - มิถุนายน</option>
+              <option value="7" data-th="7 - กรกฎาคม" data-en="7 - July">7 - กรกฎาคม</option>
+              <option value="8" data-th="8 - สิงหาคม" data-en="8 - August">8 - สิงหาคม</option>
+              <option value="9" data-th="9 - กันยายน" data-en="9 - September">9 - กันยายน</option>
+              <option value="10" data-th="10 - ตุลาคม" data-en="10 - October">10 - ตุลาคม</option>
+              <option value="11" data-th="11 - พฤศจิกายน" data-en="11 - November">11 - พฤศจิกายน</option>
+              <option value="12" data-th="12 - ธันวาคม" data-en="12 - December">12 - ธันวาคม</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-midnight/70 mb-1.5">ปีเกิด (ค.ศ. หรือ พ.ศ.)</label>
-            <input type="number" id="input-year" min="1900" max="2600" value="1987" required class="w-full px-4 py-2.5 rounded-xl border border-midnight/15 bg-ivory focus:outline-none focus:border-gold text-midnight font-medium" placeholder="เช่น 1987 หรือ 2530">
+            <label class="block text-xs font-semibold text-midnight/70 mb-1.5"><span data-l="th">ปีเกิด (ค.ศ. หรือ พ.ศ.)</span><span data-l="en">Year of birth (CE or BE)</span></label>
+            <input type="number" id="input-year" min="1900" max="2600" value="1987" required class="w-full px-4 py-2.5 rounded-xl border border-midnight/15 bg-ivory focus:outline-none focus:border-gold text-midnight font-medium" placeholder="เช่น 1987 หรือ 2530" data-ph-th="เช่น 1987 หรือ 2530" data-ph-en="e.g. 1987 or 2530">
           </div>
           <div>
             <button type="submit" class="w-full py-2.5 px-5 rounded-xl bg-midnight text-gold font-semibold hover:bg-midnightLight transition shadow-sm flex items-center justify-center gap-2">
-              <span>คำนวณผังชะตา</span>
+              <span><span data-l="th">คำนวณผังชะตา</span><span data-l="en">Calculate chart</span></span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </button>
           </div>
@@ -248,8 +252,8 @@
         <div class="lg:col-span-6 bg-white rounded-3xl border border-gold/25 p-5 sm:p-6 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h3 class="font-bold text-midnight text-base">แผนผัง Destiny Matrix</h3>
-              <p class="text-xs text-midnight/60">คลิกที่วงกลมตัวเลขบนผังเพื่อดูคำแปลของตำแหน่งนั้น</p>
+              <h3 class="font-bold text-midnight text-base"><span data-l="th">แผนผัง Destiny Matrix</span><span data-l="en">Destiny Matrix Chart</span></h3>
+              <p class="text-xs text-midnight/60"><span data-l="th">คลิกที่วงกลมตัวเลขบนผังเพื่อดูคำแปลของตำแหน่งนั้น</span><span data-l="en">Click a numbered circle on the chart to read what that position means</span></p>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-lavender text-lavenderDark text-xs font-medium">Interactive SVG</span>
           </div>
@@ -258,9 +262,9 @@
           </div>
           <!-- Legend -->
           <div class="mt-4 pt-4 border-t border-midnight/10 flex flex-wrap justify-center gap-3 text-[11px] text-midnight/75">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#F2C94C] inline-block"></span>Center (ตัวตน)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#F2C94C] inline-block"></span><span data-l="th">Center (ตัวตน)</span><span data-l="en">Center (Self)</span></span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#7C5CBF] inline-block"></span>Portrait / Talent</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#D9534F] inline-block"></span>Karmic Tail / กรรมเงิน</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#D9534F] inline-block"></span><span data-l="th">Karmic Tail / กรรมเงิน</span><span data-l="en">Karmic Tail / Money karma</span></span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#2E7D6F] inline-block"></span>Balance Point</span>
           </div>
         </div>
@@ -284,7 +288,7 @@
 
           <!-- 4 Life Purposes & Personal Years -->
           <div class="bg-midnight text-ivory rounded-3xl p-5 sm:p-6 border border-gold/25 shadow-sm">
-            <h4 class="font-serif text-gold text-lg font-semibold mb-3">เป้าหมายชีวิต 4 ระดับ &amp; พลังงานปีจร</h4>
+            <h4 class="font-serif text-gold text-lg font-semibold mb-3"><span data-l="th">เป้าหมายชีวิต 4 ระดับ &amp; พลังงานปีจร</span><span data-l="en">4 Life Purposes &amp; Annual Energy</span></h4>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4" id="calc-purposes">
               <!-- Populated by JS -->
             </div>
@@ -303,19 +307,19 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <span class="font-serif text-goldDark uppercase tracking-widest text-xs font-semibold">22 Major Arcana &amp; Balance Point</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-midnight mt-1">คลังพลังงาน 22 ประการ &amp; จุดตัดรัก-เงิน</h2>
-          <p class="text-sm text-midnight/70 mt-1">ครบทั้งความหมายทั่วไป (ด้านบวก/ด้านลบ) และความหมายเมื่อตกในตำแหน่งจุดตัดความรัก-การเงิน (Balance Point)</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-midnight mt-1"><span data-l="th">คลังพลังงาน 22 ประการ &amp; จุดตัดรัก-เงิน</span><span data-l="en">Library of the 22 Energies &amp; the Love-Money Balance Point</span></h2>
+          <p class="text-sm text-midnight/70 mt-1"><span data-l="th">ครบทั้งความหมายทั่วไป (ด้านบวก/ด้านลบ) และความหมายเมื่อตกในตำแหน่งจุดตัดความรัก-การเงิน (Balance Point)</span><span data-l="en">General meanings (positive and shadow side) plus what each energy means when it lands on the love-money intersection (Balance Point).</span></p>
         </div>
         <div class="flex items-center gap-2">
-          <input type="text" id="arcana-search" oninput="renderArcanaLibrary()" placeholder="ค้นหาเลข (1-22) หรือคำสำคัญ..." class="w-full md:w-64 px-4 py-2.5 rounded-xl border border-midnight/15 bg-white text-sm focus:outline-none focus:border-gold">
+          <input type="text" id="arcana-search" oninput="renderArcanaLibrary()" placeholder="ค้นหาเลข (1-22) หรือคำสำคัญ..." data-ph-th="ค้นหาเลข (1-22) หรือคำสำคัญ..." data-ph-en="Search by number (1-22) or keyword..." class="w-full md:w-64 px-4 py-2.5 rounded-xl border border-midnight/15 bg-white text-sm focus:outline-none focus:border-gold">
         </div>
       </div>
 
       <!-- Mode Toggle -->
       <div class="inline-flex p-1 rounded-xl bg-ivoryDark border border-midnight/10 mb-6">
-        <button onclick="setArcanaView('all')" id="arcana-view-all" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition bg-midnight text-gold">แสดงทั้งหมด (ทั่วไป + จุดตัด)</button>
-        <button onclick="setArcanaView('general')" id="arcana-view-general" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition text-midnight/70 hover:text-midnight">เฉพาะความหมายทั่วไป</button>
-        <button onclick="setArcanaView('balance')" id="arcana-view-balance" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition text-midnight/70 hover:text-midnight">เฉพาะจุดตัด Balance Point</button>
+        <button onclick="setArcanaView('all')" id="arcana-view-all" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition bg-midnight text-gold"><span data-l="th">แสดงทั้งหมด (ทั่วไป + จุดตัด)</span><span data-l="en">Show all (general + Balance Point)</span></button>
+        <button onclick="setArcanaView('general')" id="arcana-view-general" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition text-midnight/70 hover:text-midnight"><span data-l="th">เฉพาะความหมายทั่วไป</span><span data-l="en">General meanings only</span></button>
+        <button onclick="setArcanaView('balance')" id="arcana-view-balance" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition text-midnight/70 hover:text-midnight"><span data-l="th">เฉพาะจุดตัด Balance Point</span><span data-l="en">Balance Point only</span></button>
       </div>
 
       <!-- Arcana Grid -->
@@ -331,10 +335,10 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <span class="font-serif text-goldDark uppercase tracking-widest text-xs font-semibold">26 Karmic Programs</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-midnight mt-1">คลังรหัส Karmic Tail ทั้ง 26 รูปแบบ</h2>
-          <p class="text-sm text-midnight/70 mt-1">จัดกลุ่มเป็น 5 หมวดหมู่หลัก พร้อมความหมายปมปัจจุบันและแนวทางปลดล็อกเป็นด้านบวก</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-midnight mt-1"><span data-l="th">คลังรหัส Karmic Tail ทั้ง 26 รูปแบบ</span><span data-l="en">Directory of All 26 Karmic Tail Codes</span></h2>
+          <p class="text-sm text-midnight/70 mt-1"><span data-l="th">จัดกลุ่มเป็น 5 หมวดหมู่หลัก พร้อมความหมายปมปัจจุบันและแนวทางปลดล็อกเป็นด้านบวก</span><span data-l="en">Grouped into 5 main categories, with the pattern it creates today and how to unlock its positive side.</span></p>
         </div>
-        <input type="text" id="karmic-search" oninput="renderKarmicDirectory()" placeholder="ค้นหารหัส (เช่น 18-9-9) หรือชื่อ..." class="w-full md:w-72 px-4 py-2.5 rounded-xl border border-midnight/15 bg-white text-sm focus:outline-none focus:border-gold">
+        <input type="text" id="karmic-search" oninput="renderKarmicDirectory()" placeholder="ค้นหารหัส (เช่น 18-9-9) หรือชื่อ..." data-ph-th="ค้นหารหัส (เช่น 18-9-9) หรือชื่อ..." data-ph-en="Search by code (e.g. 18-9-9) or name..." class="w-full md:w-72 px-4 py-2.5 rounded-xl border border-midnight/15 bg-white text-sm focus:outline-none focus:border-gold">
       </div>
 
       <!-- Category Filter Pills -->
@@ -344,11 +348,11 @@
 
       <!-- 3-Step Reading Tip Banner -->
       <div class="bg-lavender/50 border border-lavenderDark/20 rounded-2xl p-4 sm:p-5 mb-6 text-sm">
-        <div class="font-bold text-midnight mb-1.5">เทคนิคการอ่าน Karmic Tail 3 ขั้นตอน (3-Step Reading):</div>
+        <div class="font-bold text-midnight mb-1.5"><span data-l="th">เทคนิคการอ่าน Karmic Tail 3 ขั้นตอน (3-Step Reading):</span><span data-l="en">3-Step Karmic Tail Reading:</span></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-midnight/80">
-          <div><span class="font-semibold text-lavenderDark">1. เชื่อมกับ Center Energy:</span> ดูว่าตัวตนหลักไป "เสริม" หรือ "เบรก" ปมหางกรรม</div>
-          <div><span class="font-semibold text-lavenderDark">2. ชี้เหตุการณ์ซ้ำ (Spot Repeat):</span> ถามหาปัญหาที่เกิดซ้ำๆ กับคนต่างหน้ากันในชีวิต</div>
-          <div><span class="font-semibold text-lavenderDark">3. ให้การบ้านจากเลขตัวแรก (D1):</span> เลขตัวแรกของรหัสคือกุญแจทางออกและประตูสู่เส้นความรัก</div>
+          <div><span data-l="th"><span class="font-semibold text-lavenderDark">1. เชื่อมกับ Center Energy:</span> ดูว่าตัวตนหลักไป "เสริม" หรือ "เบรก" ปมหางกรรม</span><span data-l="en"><span class="font-semibold text-lavenderDark">1. Link to Center Energy:</span> See whether the core self feeds or brakes the karmic knot.</span></div>
+          <div><span data-l="th"><span class="font-semibold text-lavenderDark">2. ชี้เหตุการณ์ซ้ำ (Spot Repeat):</span> ถามหาปัญหาที่เกิดซ้ำๆ กับคนต่างหน้ากันในชีวิต</span><span data-l="en"><span class="font-semibold text-lavenderDark">2. Spot the Repeat:</span> Ask about problems that keep recurring with different people in their life.</span></div>
+          <div><span data-l="th"><span class="font-semibold text-lavenderDark">3. ให้การบ้านจากเลขตัวแรก (D1):</span> เลขตัวแรกของรหัสคือกุญแจทางออกและประตูสู่เส้นความรัก</span><span data-l="en"><span class="font-semibold text-lavenderDark">3. Assign homework from the first number (D1):</span> The first number of the code is the key to the way out and the door to the love line.</span></div>
         </div>
       </div>
 
@@ -364,58 +368,58 @@
     <section id="tab-practice" class="tab-panel hidden animate-fade-in">
       <div class="mb-6">
         <span class="font-serif text-goldDark uppercase tracking-widest text-xs font-semibold">Interactive Practice Lab</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-midnight mt-1">ห้องปฏิบัติการฝึกคำนวณ &amp; แบบทดสอบ</h2>
-        <p class="text-sm text-midnight/70 mt-1">ฝึกทักษะให้แม่นยำด้วย 3 กิจกรรม: ฝึกคำนวณมือ, แบบทดสอบวิเคราะห์สถานการณ์ 10 ข้อ และแฟลชการ์ดทบทวนความจำ</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-midnight mt-1"><span data-l="th">ห้องปฏิบัติการฝึกคำนวณ &amp; แบบทดสอบ</span><span data-l="en">Practice Lab: Calculation Drills &amp; Quiz</span></h2>
+        <p class="text-sm text-midnight/70 mt-1"><span data-l="th">ฝึกทักษะให้แม่นยำด้วย 3 กิจกรรม: ฝึกคำนวณมือ, แบบทดสอบวิเคราะห์สถานการณ์ 10 ข้อ และแฟลชการ์ดทบทวนความจำ</span><span data-l="en">Sharpen your skills with 3 activities: manual calculation drills, a 10-question scenario quiz and flashcards for review.</span></p>
       </div>
 
       <!-- Practice Sub-tabs -->
       <div class="flex flex-wrap gap-2 mb-6">
-        <button onclick="switchPractice('drill')" id="prac-btn-drill" class="prac-btn px-5 py-2.5 rounded-xl text-sm font-semibold border transition">1. ฝึกคำนวณลดทอนเลข 22</button>
-        <button onclick="switchPractice('quiz')" id="prac-btn-quiz" class="prac-btn px-5 py-2.5 rounded-xl text-sm font-semibold border transition">2. แบบทดสอบวินิจฉัย (10 ข้อ)</button>
-        <button onclick="switchPractice('flashcards')" id="prac-btn-flashcards" class="prac-btn px-5 py-2.5 rounded-xl text-sm font-semibold border transition">3. แฟลชการ์ดทบทวนความจำ</button>
+        <button onclick="switchPractice('drill')" id="prac-btn-drill" class="prac-btn px-5 py-2.5 rounded-xl text-sm font-semibold border transition"><span data-l="th">1. ฝึกคำนวณลดทอนเลข 22</span><span data-l="en">1. Reduce-to-22 calculation drill</span></button>
+        <button onclick="switchPractice('quiz')" id="prac-btn-quiz" class="prac-btn px-5 py-2.5 rounded-xl text-sm font-semibold border transition"><span data-l="th">2. แบบทดสอบวินิจฉัย (10 ข้อ)</span><span data-l="en">2. Diagnostic quiz (10 questions)</span></button>
+        <button onclick="switchPractice('flashcards')" id="prac-btn-flashcards" class="prac-btn px-5 py-2.5 rounded-xl text-sm font-semibold border transition"><span data-l="th">3. แฟลชการ์ดทบทวนความจำ</span><span data-l="en">3. Review flashcards</span></button>
       </div>
 
       <!-- Practice 1: Manual Calculation Drill -->
       <div id="prac-panel-drill" class="prac-panel bg-white rounded-3xl border border-gold/25 p-6 sm:p-8 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-midnight/10 mb-6">
           <div>
-            <h3 class="text-lg font-bold text-midnight">แบบฝึกหัดคำนวณ 5 จุดหลัก (Personal Square)</h3>
-            <p class="text-xs text-midnight/65 mt-0.5">ใช้กฎลดทอนเลขไม่เกิน 22 เพื่อหาจุด A, B, C, D และ E จากวันเกิดที่สุ่มให้</p>
+            <h3 class="text-lg font-bold text-midnight"><span data-l="th">แบบฝึกหัดคำนวณ 5 จุดหลัก (Personal Square)</span><span data-l="en">Calculation Exercise: the 5 Core Points (Personal Square)</span></h3>
+            <p class="text-xs text-midnight/65 mt-0.5"><span data-l="th">ใช้กฎลดทอนเลขไม่เกิน 22 เพื่อหาจุด A, B, C, D และ E จากวันเกิดที่สุ่มให้</span><span data-l="en">Use the reduce-to-22 rule to find points A, B, C, D and E from the random birth date.</span></p>
           </div>
           <button onclick="generateDrill()" class="px-4 py-2 rounded-xl bg-ivoryDark hover:bg-gold/20 text-midnight text-xs font-semibold border border-midnight/10 transition">
-            สุ่มวันเกิดโจทย์ใหม่
+            <span data-l="th">สุ่มวันเกิดโจทย์ใหม่</span><span data-l="en">New random birth date</span>
           </button>
         </div>
 
         <div class="bg-midnight text-ivory rounded-2xl p-5 text-center mb-6">
-          <div class="text-xs text-gold uppercase tracking-widest mb-1">โจทย์วันเดือนปีเกิด (ค.ศ.)</div>
+          <div class="text-xs text-gold uppercase tracking-widest mb-1"><span data-l="th">โจทย์วันเดือนปีเกิด (ค.ศ.)</span><span data-l="en">Birth date to calculate (CE)</span></div>
           <div id="drill-date-display" class="font-serif text-3xl sm:text-4xl font-bold tracking-wider"></div>
         </div>
 
         <form onsubmit="checkDrill(event)" class="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-6">
           <div>
-            <label class="block text-xs font-semibold text-midnight/75 mb-1">จุด A (วันเกิด)</label>
+            <label class="block text-xs font-semibold text-midnight/75 mb-1"><span data-l="th">จุด A (วันเกิด)</span><span data-l="en">Point A (day)</span></label>
             <input type="number" id="drill-a" min="1" max="22" required class="w-full px-3 py-2.5 rounded-xl border border-midnight/15 bg-ivory text-center font-bold text-lg focus:outline-none focus:border-gold">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-midnight/75 mb-1">จุด B (เดือนเกิด)</label>
+            <label class="block text-xs font-semibold text-midnight/75 mb-1"><span data-l="th">จุด B (เดือนเกิด)</span><span data-l="en">Point B (month)</span></label>
             <input type="number" id="drill-b" min="1" max="22" required class="w-full px-3 py-2.5 rounded-xl border border-midnight/15 bg-ivory text-center font-bold text-lg focus:outline-none focus:border-gold">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-midnight/75 mb-1">จุด C (ปี ค.ศ.)</label>
+            <label class="block text-xs font-semibold text-midnight/75 mb-1"><span data-l="th">จุด C (ปี ค.ศ.)</span><span data-l="en">Point C (year, CE)</span></label>
             <input type="number" id="drill-c" min="1" max="22" required class="w-full px-3 py-2.5 rounded-xl border border-midnight/15 bg-ivory text-center font-bold text-lg focus:outline-none focus:border-gold">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-midnight/75 mb-1">จุด D (A+B+C)</label>
+            <label class="block text-xs font-semibold text-midnight/75 mb-1"><span data-l="th">จุด D (A+B+C)</span><span data-l="en">Point D (A+B+C)</span></label>
             <input type="number" id="drill-d" min="1" max="22" required class="w-full px-3 py-2.5 rounded-xl border border-midnight/15 bg-ivory text-center font-bold text-lg focus:outline-none focus:border-gold">
           </div>
           <div class="col-span-2 sm:col-span-1">
-            <label class="block text-xs font-semibold text-midnight/75 mb-1">จุด E (A+B+C+D)</label>
+            <label class="block text-xs font-semibold text-midnight/75 mb-1"><span data-l="th">จุด E (A+B+C+D)</span><span data-l="en">Point E (A+B+C+D)</span></label>
             <input type="number" id="drill-e" min="1" max="22" required class="w-full px-3 py-2.5 rounded-xl border border-midnight/15 bg-ivory text-center font-bold text-lg focus:outline-none focus:border-gold">
           </div>
           <div class="col-span-2 sm:col-span-5 pt-2">
             <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-midnight text-gold font-semibold text-sm hover:bg-midnightLight transition">
-              ตรวจคำตอบและดูวิธีคิด
+              <span data-l="th">ตรวจคำตอบและดูวิธีคิด</span><span data-l="en">Check answers &amp; see the working</span>
             </button>
           </div>
         </form>
@@ -427,11 +431,11 @@
       <div id="prac-panel-quiz" class="prac-panel hidden bg-white rounded-3xl border border-gold/25 p-6 sm:p-8 shadow-sm">
         <div class="flex items-center justify-between pb-4 border-b border-midnight/10 mb-6">
           <div>
-            <h3 class="text-lg font-bold text-midnight">แบบทดสอบวิเคราะห์สถานการณ์ &amp; วินิจฉัยพลังงาน</h3>
-            <p class="text-xs text-midnight/65 mt-0.5">จำนวน 10 ข้อ ครอบคลุมตั้งแต่พื้นฐาน 22 Arcana, จักระ, Karmic Tail จนถึง Balance Point</p>
+            <h3 class="text-lg font-bold text-midnight"><span data-l="th">แบบทดสอบวิเคราะห์สถานการณ์ &amp; วินิจฉัยพลังงาน</span><span data-l="en">Scenario Analysis &amp; Energy Diagnosis Quiz</span></h3>
+            <p class="text-xs text-midnight/65 mt-0.5"><span data-l="th">จำนวน 10 ข้อ ครอบคลุมตั้งแต่พื้นฐาน 22 Arcana, จักระ, Karmic Tail จนถึง Balance Point</span><span data-l="en">10 questions covering the basics of the 22 Arcana, chakras, Karmic Tail and Balance Point.</span></p>
           </div>
           <div id="quiz-score-badge" class="px-3.5 py-1.5 rounded-full bg-ivoryDark text-midnight text-xs font-bold border border-midnight/10">
-            คะแนน: 0 / 10
+            <span data-l="th">คะแนน: 0 / 10</span><span data-l="en">Score: 0 / 10</span>
           </div>
         </div>
 
@@ -440,9 +444,9 @@
         </div>
 
         <div class="mt-8 pt-5 border-t border-midnight/10 flex flex-wrap items-center justify-between gap-4">
-          <div id="quiz-summary" class="text-sm font-medium text-midnight/80">เลือกคำตอบในแต่ละข้อเพื่อดูเฉลยและคำอธิบายทันที</div>
+          <div id="quiz-summary" class="text-sm font-medium text-midnight/80"><span data-l="th">เลือกคำตอบในแต่ละข้อเพื่อดูเฉลยและคำอธิบายทันที</span><span data-l="en">Choose an answer for each question to see the solution and explanation right away.</span></div>
           <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-ivoryDark hover:bg-gold/20 text-midnight text-xs font-semibold border border-midnight/10 transition">
-            เริ่มทำแบบทดสอบใหม่
+            <span data-l="th">เริ่มทำแบบทดสอบใหม่</span><span data-l="en">Restart quiz</span>
           </button>
         </div>
       </div>
@@ -456,7 +460,7 @@
           </div>
           <div class="flex items-center gap-2">
             <span id="fc-counter" class="text-xs font-semibold text-midnight/60 mr-2">1 / 22</span>
-            <button onclick="shuffleFlashcards()" class="px-3.5 py-1.5 rounded-lg bg-ivoryDark hover:bg-gold/20 text-xs font-semibold text-midnight transition">สุ่มการ์ด</button>
+            <button onclick="shuffleFlashcards()" class="px-3.5 py-1.5 rounded-lg bg-ivoryDark hover:bg-gold/20 text-xs font-semibold text-midnight transition"><span data-l="th">สุ่มการ์ด</span><span data-l="en">Shuffle cards</span></button>
           </div>
         </div>
 
@@ -468,7 +472,7 @@
               <div id="fc-front-tag" class="text-xs uppercase tracking-widest text-gold/80 mb-2"></div>
               <div id="fc-front-main" class="font-serif text-5xl sm:text-6xl font-bold text-gold mb-3"></div>
               <div id="fc-front-sub" class="text-base sm:text-lg font-medium text-ivory/90"></div>
-              <div class="mt-6 text-[11px] text-ivory/50">คลิกที่การ์ดเพื่อพลิกดูคำตอบ</div>
+              <div class="mt-6 text-[11px] text-ivory/50"><span data-l="th">คลิกที่การ์ดเพื่อพลิกดูคำตอบ</span><span data-l="en">Click the card to flip it and see the answer</span></div>
             </div>
             <!-- Back -->
             <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-ivory border-2 border-gold/50 p-6 sm:p-7 flex flex-col justify-center shadow-lg overflow-y-auto">
@@ -480,9 +484,9 @@
 
         <!-- Controls -->
         <div class="flex items-center justify-center gap-4 mt-6">
-          <button onclick="prevFlashcard()" class="px-5 py-2.5 rounded-xl bg-ivoryDark hover:bg-gold/20 text-midnight text-sm font-semibold transition">← ก่อนหน้า</button>
-          <button onclick="flipFlashcard()" class="px-5 py-2.5 rounded-xl bg-midnight text-gold text-sm font-semibold hover:bg-midnightLight transition">พลิกการ์ด</button>
-          <button onclick="nextFlashcard()" class="px-5 py-2.5 rounded-xl bg-ivoryDark hover:bg-gold/20 text-midnight text-sm font-semibold transition">ถัดไป →</button>
+          <button onclick="prevFlashcard()" class="px-5 py-2.5 rounded-xl bg-ivoryDark hover:bg-gold/20 text-midnight text-sm font-semibold transition"><span data-l="th">← ก่อนหน้า</span><span data-l="en">← Previous</span></button>
+          <button onclick="flipFlashcard()" class="px-5 py-2.5 rounded-xl bg-midnight text-gold text-sm font-semibold hover:bg-midnightLight transition"><span data-l="th">พลิกการ์ด</span><span data-l="en">Flip card</span></button>
+          <button onclick="nextFlashcard()" class="px-5 py-2.5 rounded-xl bg-ivoryDark hover:bg-gold/20 text-midnight text-sm font-semibold transition"><span data-l="th">ถัดไป →</span><span data-l="en">Next →</span></button>
         </div>
       </div>
     </section>
@@ -494,13 +498,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span class="font-serif text-gold font-semibold text-sm tracking-wider">SatiVision Academy</span>
-        <span>• สื่อการเรียนรู้และฝึกปฏิบัติศาสตร์ Destiny Matrix ฉบับภาษาไทย</span>
+        <span><span data-l="th">• สื่อการเรียนรู้และฝึกปฏิบัติศาสตร์ Destiny Matrix</span><span data-l="en">• Learning and practice material for Destiny Matrix</span></span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <button onclick="switchTab('curriculum')" class="hover:text-gold transition">บทเรียน</button>
-        <button onclick="switchTab('calculator')" class="hover:text-gold transition">คำนวณผัง</button>
-        <button onclick="switchTab('practice')" class="hover:text-gold transition">แบบทดสอบ</button>
-        <a href="index.html" class="hover:text-gold transition">ตำราไพ่ทาโรต์</a>
+        <button onclick="switchTab('curriculum')" class="hover:text-gold transition"><span data-l="th">บทเรียน</span><span data-l="en">Lessons</span></button>
+        <button onclick="switchTab('calculator')" class="hover:text-gold transition"><span data-l="th">คำนวณผัง</span><span data-l="en">Calculator</span></button>
+        <button onclick="switchTab('practice')" class="hover:text-gold transition"><span data-l="th">แบบทดสอบ</span><span data-l="en">Quiz</span></button>
+        <a href="index.html" class="hover:text-gold transition"><span data-l="th">ไพ่ทาโรต์</span><span data-l="en">Tarot</span></a>
+        <a href="numerology.html" class="hover:text-gold transition"><span data-l="th">เลขศาสตร์</span><span data-l="en">Numerology</span></a>
       </div>
     </div>
   </footer>
@@ -509,11 +514,387 @@
   <!-- JAVASCRIPT: DATA, MATH ENGINE & INTERACTIVE UI            -->
   <!-- ========================================================= -->
   <script>
+let LANG = "th";
+try { const s = localStorage.getItem("sv-lang"); if (s === "en" || s === "th") LANG = s; } catch (e) {}
+document.documentElement.lang = LANG;
+function T(th, en) { return LANG === "en" ? en : th; }
+</script>
+<script>
+window.DM_EN = window.DM_EN || {};
+DM_EN.arcana = [
+  { "num": 1, "name": "The Magician", "thai": "Pioneer and Creator", "plus": "A pioneer with fresh ideas who can truly create something new (Manifestation) and trusts themselves.", "minus": "A big ego and a need to control others, or the opposite: not daring to act and underestimating their own potential.", "bpPlus": "Clear leadership and personal space. Each partner supports the other's ideas and goals.", "bpMinus": "A big ego, competing with each other in the relationship, or controlling the partner until tension builds and work suffers." },
+  { "num": 2, "name": "The High Priestess", "thai": "Intuition and Diplomat", "plus": "Accurate intuition, a gentle nature, and a diplomat who mends rifts well. Loves nature.", "minus": "Hesitation, two-facedness, keeping too many secrets, gossiping, or rejecting their own hunches.", "bpPlus": "A calm, gentle relationship where partners understand each other by intuition and protect each other's privacy well.", "bpMinus": "Keeping secrets from each other, not communicating directly, and being vague and hesitant. This breeds suspicion that pulls focus away from earning money." },
+  { "num": 3, "name": "The Empress", "thai": "Abundance and Feminine Energy", "plus": "Abundant feminine energy. Charming, creative, good at caring for others, and prosperous.", "minus": "Nitpicking, dictating to family members, attachment to material things, or a lack of self-love.", "bpPlus": "Warm love with attentive care for each other, a love of beauty, and shared abundance built within the family.", "bpMinus": "Nagging, dictating to the partner, clinging to material comfort, or devoting so much to the home that personal growth is neglected." },
+  { "num": 4, "name": "The Emperor", "thai": "Leader and Stability", "plus": "A decisive leader who is orderly and highly responsible, master of their own life, and steady.", "minus": "Authoritarian and rigid, not listening to anyone, or avoiding responsibility and fearing decisions.", "bpPlus": "A stable relationship with clear plans for the future, where partners divide responsibilities well and build their standing together.", "bpMinus": "Ruling by command, rigidity, or overworking until there is no time for the partner, leaving the love without warmth." },
+  { "num": 5, "name": "The Hierophant", "thai": "Teacher and Order", "plus": "A teacher who loves learning, values rules and structure, and puts family first.", "minus": "Clinging to old frameworks, lecturing and judging others, and refusing to accept differing views.", "bpPlus": "Committed to loyalty, with shared values and family goals. Partners learn and grow together.", "bpMinus": "Clinging to old frameworks, lecturing and judging the partner, or letting the family of origin interfere in money and love." },
+  { "num": 6, "name": "The Lovers", "thai": "Love and Choice", "plus": "Loves themselves and loves unconditionally. Has good taste, communicates well, and connects people.", "minus": "Unable to choose, hesitant, craving love from others to fill their own emptiness, and too perfectionist.", "bpPlus": "Knows how to love themselves and communicates with love. Does business with the partner or does work they love, and then money flows.", "bpMinus": "Hesitating and unable to choose, craving love to fill their own emptiness. When the relationship has problems, finances stall at once." },
+  { "num": 7, "name": "The Chariot", "thai": "Warrior and Victor", "plus": "A warrior and victor with clear goals who moves fast and leads the team to success.", "minus": "Impatient and aggressive, stepping on others to win, or burned out and standing still without direction.", "bpPlus": "Shared life goals, a love of travel or tackling projects together. The more they move together, the more they prosper.", "bpMinus": "Impatient, clashing easily, competing to win, or focusing on work so much that the partner is left behind." },
+  { "num": 8, "name": "Justice", "thai": "Justice and Karmic Law", "plus": "Fair, understands cause and effect in karma, takes responsibility for their life, and is balanced and accepting of the truth.", "minus": "Quick to blame others, demanding justice to an extreme, and circling the same old problems.", "bpPlus": "A fair and honest relationship with transparent finances, where each partner takes responsibility for their own part.", "bpMinus": "Fault-finding and petty scorekeeping about who is at a disadvantage, or keeping financial secrets that cause trust problems." },
+  { "num": 9, "name": "The Hermit", "thai": "Thinker and Recluse", "plus": "An intellectual with depth who loves quiet, a wise and knowledgeable advisor who relies on themselves.", "minus": "Withdrawn and isolated, trusting no one, guarding knowledge, or fearing loneliness so much that they undervalue themselves.", "bpPlus": "Respecting each other's personal space, thoughtful and wise companions who support each other's intellectual growth.", "bpMinus": "Withdrawing, shutting down emotionally, refusing to communicate problems, or staying in an exploitative relationship out of fear of loneliness." },
+  { "num": 10, "name": "Wheel of Fortune", "thai": "The Wheel of Fate and Flow", "plus": "Flows with the rhythm of life, is lucky, always finds new opportunities, and trusts intuition.", "minus": "Fighting the current, working harder than needed without progress, laziness, or drifting through life at the mercy of fate.", "bpPlus": "A light, flowing relationship where partners bring each other luck, stay open to new opportunities, and enjoy life.", "bpMinus": "Drifting at the mercy of fate, lacking shared responsibility, or worrying about money so much that the love becomes strained." },
+  { "num": 11, "name": "Strength", "thai": "Great Strength and Potential", "plus": "Great physical and mental strength, patience, and high potential. Can accomplish big things.", "minus": "Using force to dominate, pressuring themselves and others to exhaustion (Burnout), or being too fearful to use their strength.", "bpPlus": "Strong mutual support. Partners can get through big obstacles together and help each other reach high levels of success.", "bpMinus": "Pressuring each other, using harsh emotions, or overworking beyond their limits until burned out (Burnout), with no energy left for love." },
+  { "num": 12, "name": "The Hanged Man", "thai": "New Perspective and Public Spirit", "plus": "Sees the world from a new angle, is creative, and has a public spirit. Helps others within healthy limits.", "minus": "Sacrificing until they suffer themselves (Victim Mindset), unable to say no, and going in circles in their own thoughts.", "bpPlus": "Sacrificing and caring for each other within healthy limits, seeing problems creatively, and helping society together.", "bpMinus": "Sacrificing until they are hurt (Victim Mindset), or carrying the financial burden for the partner alone until resentment grows." },
+  { "num": 13, "name": "Death", "thai": "Change and Rebirth", "plus": "An agent of change who is brave and quick to let go of the past, always reborn in a better version.", "minus": "Fearing change, clinging to old things or old relationships, and taking excessive risks.", "bpPlus": "Willing to adapt and grow together, dropping bad old habits quickly to build a better life than before.", "bpMinus": "Fearing change, clinging to a toxic relationship, or letting chronic problems fester until everything collapses." },
+  { "num": 14, "name": "Temperance", "thai": "Balance and Artist's Spirit", "plus": "Emotionally balanced, an Old Soul and artist with a sense of moderation, skilled at healing hearts.", "minus": "Extreme, impatient, addicted to stimulation, or not believing in their own artistic ability.", "bpPlus": "Balance between work and love, steady emotions, healing each other, and building wealth gradually.", "bpMinus": "Extreme and impatient, spending money to relieve stress from relationship problems, or lacking moderation in dividing time." },
+  { "num": 15, "name": "The Devil", "thai": "Magnetism and Material Power", "plus": "Highly magnetic (Charisma), skilled at reading people, loves luxury and wealth, and enjoys adventure.", "minus": "Drawn to temptation, addicted to material things or power, manipulative of others, or denying their own shadow side.", "bpPlus": "Strongly attracted to each other, able to accept each other's shadow sides, and building luxurious wealth together.", "bpMinus": "Jealous, controlling each other through money or emotion, drawn to temptation, or using the relationship for personal gain." },
+  { "num": 16, "name": "The Tower", "thai": "Spiritual Awakening", "plus": "Spiritually awakened and unattached, building something new on a stronger foundation than before.", "minus": "Repeated crises and collapses because they will not change on their own, explosive emotions, and attachment to material things.", "bpPlus": "Honest about the truth and brave enough to break old frameworks, building a stronger new foundation together.", "bpMinus": "Explosive emotions and fights that damage property or business because they would not adapt early on." },
+  { "num": 17, "name": "The Star", "thai": "The Star and Unique Talent", "plus": "Stands out with a unique Talent, may become well known, connects with inspiration, and is loved by others.", "minus": "Narcissism (a star complex), or the opposite: lacking confidence, hiding their Talent, and not daring to shine.", "bpPlus": "Inspiring each other, supporting the partner to shine, and sharing a bright, creative relationship.", "bpMinus": "Caught up in image, narcissism, or such low confidence that they dare not reveal their true selves in the relationship." },
+  { "num": 18, "name": "The Moon", "thai": "Imagination and Hidden Power", "plus": "Deep imagination, good at attracting things, strong intuition and psychic ability, and understands the occult.", "minus": "Sinking into fear and anxiety, thinking so negatively that they attract bad events, and getting lost in illusions.", "bpPlus": "Deeply understanding each other's feelings, able to imagine and attract shared dreams into reality, and trusting intuition.", "bpMinus": "Paranoid, overthinking, and sunk in fear about money or love until the problems they dread actually arrive." },
+  { "num": 19, "name": "The Sun", "thai": "Sunlight and Prosperity", "plus": "Bright, prosperous, and generous. Positive energy attracts people and money. A warm leader.", "minus": "Guilt toward themselves, burning themselves up with anger, nitpicking, or fearing success.", "bpPlus": "Bright, warm, generous love. The more they share happiness with each other, the more large sums of money they attract.", "bpMinus": "Guilt toward themselves, nagging and complaining, burning up the relationship with anger, or hoarding success for themselves." },
+  { "num": 20, "name": "Judgement", "thai": "Bloodline and Ancestors", "plus": "Well connected to family and ancestors, with sharp intuition and the ability to see the big picture of large systems.", "minus": "Conflict with family members, judging parents, clinging to the past, and refusing to accept changes of the times.", "bpPlus": "Honoring both families, building strong bonds, and passing good things on to the next generation.", "bpMinus": "Bringing conflicts from the family of origin into judging the partner, or clinging to the past and refusing to move forward together." },
+  { "num": 21, "name": "The World", "thai": "The Wide World and the Universal", "plus": "Open-minded on a universal scale. Travels abroad, runs online or international business, and loves peace.", "minus": "Narrow-minded, afraid to step out of their Comfort Zone, setting limits on themselves, and biased against the outside world.", "bpPlus": "Open in thought, traveling or running international business together, with no limits of nationality or distance.", "bpMinus": "Narrow-minded, afraid to leave their Comfort Zone, and placing too many conditions on love and work." },
+  { "num": 22, "name": "The Fool", "thai": "Freedom and New Beginnings", "plus": "Free, light, optimistic, and full of childlike energy. Ready to start anew without fear of falling.", "minus": "Irresponsible, tying themselves to rigid frameworks or debt, or fearing the loss of freedom so much that they dare not love anyone.", "bpPlus": "Giving each other freedom of thought and personal space, and enjoying new beginnings without fear of risk.", "bpMinus": "Irresponsible, binding the partner through fear, or creating debts that make the relationship feel suffocating." }
+];
+window.DM_EN = window.DM_EN || {};
+
+DM_EN.karmicCats = [
+  { id: "all", label: "All (26)" },
+  { id: "power", label: "1. Power & Freedom (6)" },
+  { id: "family", label: "2. Family & Bloodline (4)" },
+  { id: "love", label: "3. Love & Solitude (4)" },
+  { id: "spirit", label: "4. Spirit & Talents (6)" },
+  { id: "healing", label: "5. Trauma & Healing (6)" }
+];
+
+DM_EN.karmic = [
+  { code: "12-16-4", cat: "power", name: "Emperor (The Sovereign)", meaning: "In a past life you held authoritarian power. Today you may want to control everything, put pressure on the people around you, or find it hard to trust anyone else to act on your behalf.", solution: "Shift from giving orders to leading with compassion. Accept your own vulnerability and learn to let go of control." },
+  { code: "6-14-8", cat: "power", name: "Dictator (The Tyrant)", meaning: "In a past life you pressed others into line with rigid rules. Today you may come across as cold, judge other people, or face strained relationships.", solution: "Practice gentleness, moderation and unconditional love. Ease off black-and-white judgments of right and wrong." },
+  { code: "9-3-21", cat: "power", name: "Overseer (The Warden)", meaning: "In a past life you limited other people's freedom. Today you may be overly possessive of a partner or children, or feel controlled by the people around you.", solution: "Give others freedom in how they think and decide. Open your mind to the wider world and respect each other's boundaries." },
+  { code: "21-4-10", cat: "power", name: "Oppressed Soul (The Subjugated Spirit)", meaning: "In a past life you surrendered and depended on others. Today you may avoid making your own decisions, wait for someone to rescue you, or fear responsibility.", solution: "Learn to stand on your own two feet. Make the big decisions yourself and trust your power to choose." },
+  { code: "3-7-22", cat: "power", name: "Prisoner / Unfree Soul (The Prisoner)", meaning: "In a past life you were confined or bound. Today you may feel trapped (by work, debt or relationships), or fear commitment so much that you run from problems.", solution: "Release the beliefs that limit you. Build freedom of thought and financial freedom with discipline." },
+  { code: "12-19-7", cat: "power", name: "Warrior (The Fighter)", meaning: "In a past life you fought for what you wanted and it ended in loss. Today you may be impatient and competitive, see life as a battlefield, or burn out from never stopping the fight.", solution: "Turn that fighting energy into leading a team toward a positive goal. Learn to rest, and win people over with warmth instead of confrontation." },
+  { code: "15-20-5", cat: "family", name: "Rebel (The Family Rebel)", meaning: "In a past life you broke the rules or caused conflict with your family line. Today you may feel like an outsider, clash with your parents, or resist rules and structure.", solution: "Accept and forgive your family. Respect the wisdom of your ancestors, and use your courage to be different to create something new and constructive." },
+  { code: "15-5-8", cat: "family", name: "Betrayals in the Family (Betrayal Within the Family)", meaning: "In a past life you betrayed someone close, or were betrayed by them. Today you may be suspicious and slow to trust, or meet issues of loyalty within your family.", solution: "Build honesty and transparency into your relationships. Forgive the past, and avoid blaming others when problems arise." },
+  { code: "6-8-20", cat: "family", name: "Disappointment of the Bloodline (The Family's Disappointment)", meaning: "In a past life you let your family down. Today you may carry your parents' expectations too heavily and do so much for others that you forget yourself.", solution: "Prove your worth through success on your own terms. Separate love from expectation, and take pride in your roots." },
+  { code: "3-22-19", cat: "family", name: "Unborn Child (The Child Who Was Never Born)", meaning: "This is a knot around a life that was blocked from beginning. Today you may undervalue life, fear having children, or lack a childlike sense of joy.", solution: "Learn to appreciate the small joys of daily life. Heal your Inner Child and share your brightness with others." },
+  { code: "18-6-6", cat: "love", name: "Love Magic (The Spell of Love)", meaning: "In a past life you used charm or infatuation to bind someone's heart. Today you may crave love intensely and confuse true love with the wish to be wanted.", solution: "First learn to love and respect yourself fully. Build relationships on sincerity, without control or obsession." },
+  { code: "9-15-6", cat: "love", name: "World of Passions (The World of Desire)", meaning: "In a past life you were drawn to temptation and worldly desires. Today you may bore easily and love excitement. The start of a relationship is very sweet, but you pull back once the novelty fades.", solution: "Cultivate depth and inner steadiness. Tell a passing mood apart from lasting value, and channel your charm into creative work." },
+  { code: "9-12-3", cat: "love", name: "Lonely Woman (The Solitary Woman)", meaning: "In a past life you sacrificed so much that you were abandoned. Today you may fear opening your heart, wear yourself out caring for others one-sidedly, or choose to stay alone for fear of being hurt.", solution: "Accept help from others. Practice caring for yourself and valuing yourself, and accept that you deserve good love." },
+  { code: "6-5-17", cat: "love", name: "Pride (Arrogance)", meaning: "In a past life you saw yourself as above others. Today you may cling to your image, wait for others to admire you, or meet obstacles that soften your ego.", solution: "Practice humility. Build your success through your own effort without leaning on anyone's status, and see everyone as equal." },
+  { code: "18-9-9", cat: "spirit", name: "Wizard / Hermit (The Solitary Sage)", meaning: "In a past life you guarded your knowledge and withdrew from the world. Today you may have deep wisdom but keep to yourself, afraid of being misunderstood.", solution: "Share your knowledge and wisdom with society. Come out and connect with people, and do not keep your talent to yourself." },
+  { code: "9-9-18", cat: "spirit", name: "Magical Knowledge (Hidden Knowledge)", meaning: "In a past life you had power and knowledge but did not dare to use them. Today you may have accurate hunches yet not trust yourself, and fear making decisions.", solution: "Learn to trust your intuition. Study the fields that interest you seriously, and bring your knowledge out to help others." },
+  { code: "9-18-9", cat: "spirit", name: "Magical Sacrifice (Spiritual Sacrifice)", meaning: "In a past life you handed your power or your life over to others to control. Today you may be drained of energy by others, or feel that your abilities are blocked.", solution: "Reclaim your power and your energetic boundaries. Learn to say no, and use your abilities for your own growth." },
+  { code: "18-6-15", cat: "spirit", name: "Dark Magician (The Shadow Magician)", meaning: "In a past life you used psychic power or manipulation for personal gain. Today you may read people extremely well and have strong charm, but risk losing your way or slipping into negative thinking.", solution: "Use your ability to read people for healing, counseling and inspiring others. Hold firmly to your ethics." },
+  { code: "21-10-16", cat: "spirit", name: "Spiritual Priest (The Spiritual Priest)", meaning: "In a past life you clung to a belief or used religion to control people. Today you may meet sudden turning points that wake you up and loosen your old frameworks.", solution: "Open your mind spiritually. Pass on wisdom without forcing it on anyone, and flow with change." },
+  { code: "6-17-11", cat: "spirit", name: "Lost Talent (The Forgotten Gift)", meaning: "In a past life you abandoned your talent to do work you did not love. Today you may feel capable but hold back from shining, or work hard without a clear purpose.", solution: "Find and awaken your own unique talent and pursue it seriously. Be willing to show yourself in public, and put your energy in the right place." },
+  { code: "15-8-11", cat: "healing", name: "Physical Aggression (Physical Aggression)", meaning: "In a past life you settled problems by force. Today you may have an abundance of energy, find it hard to control anger, or attract tense situations.", solution: "Release that energy through exercise. Practice managing your emotions, and resolve conflict peacefully." },
+  { code: "21-7-13", cat: "healing", name: "Self-Destruction / Castigator (Destruction)", meaning: "In a past life you caused harm to other lives or to yourself. Today you may take risks, undermine your own success, or fear change.", solution: "Turn destructive energy into creating and helping life (for example, medical or healing work), and love your own body." },
+  { code: "21-10-7", cat: "healing", name: "Warrior of Faith (The Warrior of Belief)", meaning: "In a past life you forced others to believe as you did. Today you may hold tightly to your own views and lack flexibility when others disagree.", solution: "Respect the diversity of beliefs. Lead others by setting a good example, not by force." },
+  { code: "18-3-12", cat: "healing", name: "Physical Suffering (Physical Suffering)", meaning: "In a past life you neglected your body or carried great pain. Today you may be easily affected, care for others until you fall ill yourself, or fall into a Victim Mindset.", solution: "Put your physical and mental health first. Practice setting boundaries when you help others, and turn pain into healing strength." },
+  { code: "6-20-14", cat: "healing", name: "Soul Sacrificed (The Sacrificed Soul)", meaning: "In a past life you gave up your own happiness entirely for others. Today you may be unable to say no, feel guilty when you do something for yourself, or live out of balance.", solution: "Learn to see your own worth. Balance giving and receiving, and do what nourishes your own spirit." },
+  { code: "3-13-10", cat: "healing", name: "Suicide / Value of Life (The Value of Life)", meaning: "In a past life you lost hope and gave up on life. Today you may lose heart easily in a crisis, or feel that life has no meaning.", solution: "Practice gratitude for small things every day. Face change with courage, and become an inspiration for others to love life." }
+];
+
+DM_EN.quiz = [
+  {
+    q: "1. What is the key feature that sets Destiny Matrix apart from traditional astrology?",
+    options: [
+      "It requires a birth time that is accurate to the minute",
+      "It uses only the day, month and year of birth (Gregorian), and no birth time is needed",
+      "It uses only the numbers 1 to 9, following universal numerology",
+      "It can predict only love and money"
+    ],
+    ans: 1,
+    exp: "Destiny Matrix is calculated from the day, month and year of birth (Gregorian), using the rule of reducing numbers to 1-22, so the birth time is not needed."
+  },
+  {
+    q: "2. If someone is born on the 29th, what number does the 22-reduction rule give for point A (Portrait Zone)?",
+    options: ["29", "11", "2", "9"],
+    ans: 1,
+    exp: "29 is greater than 22, so add its digits: 2 + 9 = 11. Since 11 is not above 22, you stop at 11."
+  },
+  {
+    q: "3. When a beginner starts reading a Destiny Matrix chart, which zone should be read first as the main compass?",
+    options: [
+      "The yellow center number (Center Energy / Comfort Zone)",
+      "The outer rim numbers for each age",
+      "The diagonal number at the upper right",
+      "The middle number of the Karmic Tail"
+    ],
+    ans: 0,
+    exp: "The yellow center number (Center Energy) is the core of the personality and the point that connects to every other zone in the chart."
+  },
+  {
+    q: "4. A client has the number 12 (The Hanged Man) in a key position and complains, 'I always sacrifice until I get into trouble, and I can't say no.' What is this?",
+    options: [
+      "The fully realized positive energy of the number 12",
+      "The negative side (Victim Mindset) of the number 12, which needs to be adjusted toward helping with boundaries",
+      "A symptom of the number 4 (The Emperor), who likes to control",
+      "A fate that cannot be changed"
+    ],
+    ans: 1,
+    exp: "The negative side of the number 12 often shows up as a Victim Mindset: sacrificing until you suffer. The remedy is to practice setting boundaries and to value yourself."
+  },
+  {
+    q: "5. In the Talent Zone, which has three numbers along the top, what does the top number (the birth month) mean?",
+    options: [
+      "Karmic debt from a past life",
+      "Talent from God (the universe) and intuition (Talent from God)",
+      "The work you must do after age 60",
+      "Karma that blocks your finances"
+    ],
+    ans: 1,
+    exp: "The birth month number (the top number of the Talent Zone) is Talent from God, which links to intuition and inborn gifts."
+  },
+  {
+    q: "6. Which life purpose in Destiny Matrix is most active between ages 20 and 40?",
+    options: [
+      "Personal Purpose",
+      "Social Purpose",
+      "Spiritual Purpose",
+      "Planetary Purpose"
+    ],
+    ans: 0,
+    exp: "Personal Purpose is most active from age 20 to 40. It focuses on self-discovery, developing inner skills and building the foundation of your life."
+  },
+  {
+    q: "7. In the health chakra table, when the throat chakra (Vishuddha, blue) is blocked, which emotional pattern does it usually reflect?",
+    options: [
+      "Fear about money and security",
+      "Suppression, not daring to speak the truth, fear of criticism",
+      "Feeling lonely and unable to forgive",
+      "A lack of life purpose"
+    ],
+    ans: 1,
+    exp: "The throat chakra (Vishuddha) relates to communication, expression, the throat and the thyroid. When it is blocked, a person holds back or does not dare to speak the truth."
+  },
+  {
+    q: "8. The Karmic Tail code 18-9-9 (Wizard / Hermit) has what positive path to unlocking?",
+    options: [
+      "Spend even more time alone to protect your energy",
+      "Share knowledge and wisdom with society and come out to connect with people",
+      "Change careers to heavy manual labor",
+      "Avoid learning anything new"
+    ],
+    ans: 1,
+    exp: "The original knot of 18-9-9 is guarding knowledge and withdrawing. The remedy is to dare to share your wisdom and come out to connect with society."
+  },
+  {
+    q: "9. The intersection of love and money (the Balance Point) is calculated from the sum of which points?",
+    options: [
+      "Birth day (A) + birth month (B)",
+      "Love gate (D1) + money gate (C1)",
+      "Center number (E) + birth year (C)",
+      "Personal purpose + social purpose"
+    ],
+    ans: 1,
+    exp: "The love-money intersection (Balance Point) comes from D1 (the top number of the Karmic Tail, the love gate) + C1 (the money gate)."
+  },
+  {
+    q: "10. A client has the number 6 (The Lovers) at the love-money intersection (Balance Point) and says, 'Lately I keep fighting with my partner, and work and money have become very sluggish.' Which advice is the most on target?",
+    options: [
+      "Advise them to leave their partner immediately and become a monk or nun",
+      "Explain that the number 6 links love and money directly, so they should tend to their own self-love and communicate honestly with their partner to open the flow of money",
+      "Say the two are unrelated and they should simply work twice as hard",
+      "Wait until they pass age 60 before fixing it"
+    ],
+    ans: 1,
+    exp: "On its negative side, the number 6 at this intersection means that when a relationship has problems, finances stall at once. Healing your self-love and rebalancing the relationship helps unlock the money."
+  }
+];
+window.DM_EN = window.DM_EN || {};
+DM_EN.renderLevelContent = function(lvl) {
+      const container = document.getElementById('level-content');
+      if (lvl === 1) {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in">
+            <div class="bg-white rounded-3xl border border-gold/25 p-6 sm:p-7 shadow-sm">
+              <div class="text-xs font-serif uppercase tracking-widest text-goldDark font-semibold mb-1">1.1 Origin & Essence</div>
+              <h3 class="text-xl font-bold text-midnight mb-4">What is the Destiny Matrix, and where does it come from?</h3>
+              <ul class="space-y-3 text-sm text-midnight/85 leading-relaxed">
+                <li><strong class="text-midnight">Other names:</strong> Matrix of Destiny, 22 Arkanas Method, Destiny Checking</li>
+                <li><strong class="text-midnight">Creator:</strong> <strong>Natali Ladini</strong>, a Russian who discovered and developed this system in 2006. It was first popular among Russian and Ukrainian speakers, then spread worldwide because it is accurate and easy to understand.</li>
+                <li><strong class="text-midnight">Blends 5 core disciplines:</strong> Numerology, the 22 Major Arcana tarot cards, Western Astrology, the 7 Chakras, and the law of karma and spiritual purpose</li>
+                <li><strong class="text-midnight">Key strength:</strong> It uses only the day, month and year of birth (Gregorian calendar). <strong>You do not need to know the birth time.</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-midnight text-ivory rounded-3xl border border-gold/30 p-6 sm:p-7 shadow-sm">
+              <div class="text-xs font-serif uppercase tracking-widest text-gold font-semibold mb-1">1.2 Two Golden Rules</div>
+              <h3 class="text-xl font-bold text-ivory mb-4">Two golden rules before you read a chart</h3>
+              <div class="space-y-4 text-sm">
+                <div class="p-4 rounded-2xl bg-white/5 border border-gold/20">
+                  <div class="font-bold text-gold mb-1">1. The Law of 22 Arcana</div>
+                  <p class="text-ivory/80 leading-relaxed">The universe is made of 22 main energies (numbers 1 to 22), and they are layered into each person's birth date.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-gold/20">
+                  <div class="font-bold text-gold mb-1">2. The rule of positive (+) and negative (-) poles</div>
+                  <p class="text-ivory/80 leading-relaxed"><strong>There are no good or bad numbers.</strong> Every energy has a positive side that brings happiness and abundance, and a negative side that creates challenges. The goal is to <strong>turn the negative into the positive</strong> through mindfulness practice and consistent action.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-gold/25 p-6 sm:p-7 shadow-sm animate-fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="text-xs font-serif uppercase tracking-widest text-goldDark font-semibold">1.3 Manual Calculation</div>
+                <h3 class="text-xl font-bold text-midnight">The rule for reducing to 22, with a worked example</h3>
+              </div>
+              <button onclick="switchTab('practice'); switchPractice('drill');" class="px-4 py-2 rounded-xl bg-ivoryDark hover:bg-gold/20 text-xs font-semibold text-midnight transition">Go practise manual calculation →</button>
+            </div>
+            <p class="text-sm text-midnight/80 mb-4">Every position must be a number from <strong>1 to 22</strong>. If a result is greater than 22, add its digits together until it is no more than 22.</p>
+            <div class="bg-ivory rounded-2xl p-5 border border-midnight/10">
+              <div class="font-bold text-midnight text-sm mb-3">Example of the 5 main points (Personal Square) for someone born on <span class="text-lavenderDark">23 January 1987</span>:</div>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
+                <div class="bg-white p-3.5 rounded-xl border border-midnight/10"><div class="font-bold text-lavenderDark">Point A (birth day)</div><div class="mt-1 text-midnight/80">23 &gt; 22 → 2+3 = <strong class="text-base text-midnight">5</strong></div></div>
+                <div class="bg-white p-3.5 rounded-xl border border-midnight/10"><div class="font-bold text-lavenderDark">Point B (birth month)</div><div class="mt-1 text-midnight/80">January = <strong class="text-base text-midnight">1</strong></div></div>
+                <div class="bg-white p-3.5 rounded-xl border border-midnight/10"><div class="font-bold text-lavenderDark">Point C (year, CE)</div><div class="mt-1 text-midnight/80">1+9+8+7 = 25 → 2+5 = <strong class="text-base text-midnight">7</strong></div></div>
+                <div class="bg-white p-3.5 rounded-xl border border-midnight/10"><div class="font-bold text-lavenderDark">Point D (A+B+C)</div><div class="mt-1 text-midnight/80">5+1+7 = <strong class="text-base text-midnight">13</strong></div></div>
+                <div class="bg-white p-3.5 rounded-xl border border-gold/50"><div class="font-bold text-goldDark">Point E (centre)</div><div class="mt-1 text-midnight/80">5+1+7+13 = 26 → 2+6 = <strong class="text-base text-midnight">8</strong></div></div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (lvl === 2) {
+        const zones = [
+          ["1. Centre number (yellow)", "Center Energy / Comfort Zone", "Your core self, strengths, weaknesses and safe space. It is the main compass that connects to every other zone in the chart."],
+          ["2. Far-left number (purple)", "Portrait Zone (outer appearance)", "The image the outside world sees, the first impression, and how you present yourself in society."],
+          ["3. The 3 numbers at the top", "Talent Zone", "Top number (birth month): talent from the universe and instinct. Middle number: talent from past lives. Bottom number: how it shows up in the present."],
+          ["4. Far-right number (red)", "Material Karma (financial karma)", "The blocks or lessons around material life, work and money that must be unlocked to open the flow of wealth."],
+          ["5. The 3 numbers at the bottom (red)", "Karmic Tail (karmic debt)", "Negative behaviour patterns from past lives. They act as a mirror for problems that keep repeating, so that we can learn from them and be released."],
+          ["6. The two diagonal lines (4 corners)", "Ancestral Lines (father and mother lineage)", "Male line (top left to bottom right): energy from the father's side. Female line (top right to bottom left): energy from the mother's side. Together they reflect family influence."],
+          ["7. Heart-shaped line (bottom right)", "Love Line", "Relationship energy, the kind of partner who supports you, and the lessons to balance so that love can be stable."],
+          ["8. Line marked with $ (bottom right)", "Money Line", "The careers where you will thrive, your sources of income, and how it links to love through the Balance Point."],
+          ["9. Green circle", "Heart Chakra", "Unconditional love, compassion, inner happiness and emotional balance."],
+          ["10. Outer edge of the chart (ages 0 to 80)", "Age Forecast", "The energy that takes the lead at each age, so you can plan ahead."],
+          ["11. Yearly calculation", "Annual Forecast (next year)", "Add birth day + birth month + year (reduced to no more than 22). For example 4+4+2024(=8) = 16, to see the main theme of that year."]
+        ];
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-gold/25 p-6 sm:p-7 shadow-sm animate-fade-in">
+            <div class="text-xs font-serif uppercase tracking-widest text-goldDark font-semibold mb-1">2.1 Structure & 11 Zones</div>
+            <h3 class="text-xl font-bold text-midnight mb-2">Two overlapping squares and 11 key zones</h3>
+            <p class="text-sm text-midnight/75 mb-5">
+              The Destiny Matrix chart is built from a <strong>vertical-horizontal square (Personal Square)</strong> that represents the self and personal life, overlaid with a <strong>diagonal square (Ancestral Square)</strong> that represents the energy inherited from the father's and mother's family lines.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${zones.map(z => `
+                <div class="p-4 rounded-2xl bg-ivory border border-midnight/10 hover:border-gold/50 transition">
+                  <div class="text-xs font-semibold text-lavenderDark">${z[0]}</div>
+                  <div class="font-bold text-midnight text-sm mt-0.5">${z[1]}</div>
+                  <p class="text-xs text-midnight/75 mt-1.5 leading-relaxed">${z[2]}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (lvl === 3) {
+        const chakras = [
+          { n: "7. Sahasrara (Crown)", color: "#7C5CBF", organ: "Brain, central nervous system, head", emo: "No sense of life purpose, distrust of the universe, overthinking" },
+          { n: "6. Ajna (Third Eye)", color: "#2C4A8A", organ: "Eyes, ears, sinuses, pituitary gland", emo: "Confusion, indecision, not trusting intuition" },
+          { n: "5. Vishuddha (Throat)", color: "#3A9AD9", organ: "Throat, thyroid, windpipe, teeth, shoulders", emo: "Suppression, afraid to speak the truth, fear of criticism" },
+          { n: "4. Anahata (Heart)", color: "#3FA34D", organ: "Heart, lungs, circulatory system, chest", emo: "Feeling lonely, carrying pain, unable to forgive" },
+          { n: "3. Manipura (Solar Plexus)", color: "#E6B800", organ: "Stomach, liver, digestive system", emo: "Lack of confidence, feeling powerless, loss of control" },
+          { n: "2. Svadhisthana (Sacral)", color: "#E67E22", organ: "Reproductive system, kidneys, lower abdomen", emo: "Mood swings, guilt, lack of joy and creative drive" },
+          { n: "1. Muladhara (Root)", color: "#D9534F", organ: "Spine, legs, excretory system, immunity", emo: "Fear about security, money and safety" }
+        ];
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-gold/25 p-6 sm:p-7 shadow-sm animate-fade-in">
+            <div class="text-xs font-serif uppercase tracking-widest text-goldDark font-semibold mb-1">3.1 Four Life Purposes</div>
+            <h3 class="text-xl font-bold text-midnight mb-4">Four levels of life purpose by stage of life</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-ivory border border-midnight/10">
+                <div class="flex justify-between items-center mb-1"><span class="font-bold text-midnight">1. Personal Purpose</span><span class="text-xs px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark font-semibold">Ages 20-40</span></div>
+                <div class="text-xs text-lavenderDark font-medium mb-1.5">Formula: sky axis (top B + bottom D) + earth axis (left A + right C)</div>
+                <p class="text-xs text-midnight/75">Who am I? Which inner skills do I need to develop, and which life foundations do I need to build for myself?</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-ivory border border-midnight/10">
+                <div class="flex justify-between items-center mb-1"><span class="font-bold text-midnight">2. Social Purpose</span><span class="text-xs px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark font-semibold">Ages 40-60</span></div>
+                <div class="text-xs text-lavenderDark font-medium mb-1.5">Formula: male line (top left + bottom right) + female line (top right + bottom left)</div>
+                <p class="text-xs text-midnight/75">What is my role in my family and society, and how will I give value to others?</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-ivory border border-midnight/10">
+                <div class="flex justify-between items-center mb-1"><span class="font-bold text-midnight">3. Spiritual Purpose</span><span class="text-xs px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark font-semibold">Ages 60+</span></div>
+                <div class="text-xs text-lavenderDark font-medium mb-1.5">Formula: Personal Purpose + Social Purpose</div>
+                <p class="text-xs text-midnight/75">What wisdom and life lessons have I distilled, and am I ready to pass them on?</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-ivory border border-midnight/10">
+                <div class="flex justify-between items-center mb-1"><span class="font-bold text-midnight">4. Planetary Purpose</span><span class="text-xs px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark font-semibold">Lifelong</span></div>
+                <div class="text-xs text-lavenderDark font-medium mb-1.5">Formula: Social Purpose + Spiritual Purpose</div>
+                <p class="text-xs text-midnight/75">In the big picture, what is the main energy I bring to this world?</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-gold/25 p-6 sm:p-7 shadow-sm animate-fade-in">
+            <div class="text-xs font-serif uppercase tracking-widest text-goldDark font-semibold mb-1">3.2 Chakra Health Chart</div>
+            <h3 class="text-xl font-bold text-midnight mb-1">Health chart and the 7 chakras</h3>
+            <p class="text-xs text-midnight/70 mb-4">The relationship formula in each chakra: <strong>Emotions = Physical + Energy</strong></p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-midnight/15 text-midnight/60">
+                    <th class="py-2.5 pr-4">Chakra (top to bottom)</th>
+                    <th class="py-2.5 pr-4">Organs and body systems</th>
+                    <th class="py-2.5">Emotional and mental side when blocked</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-midnight/10">
+                  ${chakras.map(c => `
+                    <tr>
+                      <td class="py-3 pr-4 font-semibold text-midnight whitespace-nowrap flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full shrink-0" style="background:${c.color}"></span>${c.n}
+                      </td>
+                      <td class="py-3 pr-4 text-midnight/80">${c.organ}</td>
+                      <td class="py-3 text-midnight/80">${c.emo}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in">
+            <div class="bg-white rounded-3xl border border-gold/25 p-6 sm:p-7 shadow-sm">
+              <div class="text-xs font-serif uppercase tracking-widest text-goldDark font-semibold mb-1">4.1 Pattern Synthesis</div>
+              <h3 class="text-xl font-bold text-midnight mb-4">Four techniques for connected reading</h3>
+              <ul class="space-y-3 text-sm text-midnight/85">
+                <li><strong>1. Repeating Arcana:</strong> If a number appears 3 or more times in the main positions, it is a "main life theme" with a very strong effect.</li>
+                <li><strong>2. The love and money crossing (Balance Point):</strong> The number midway between the heart and the $ shows whether love and money are pulling each other up or pulling each other down.</li>
+                <li><strong>3. The 26 Karmic Tail patterns:</strong> Read the 3 bottom numbers together as one specific karmic program. Do not read them one by one.</li>
+                <li><strong>4. Compatibility Matrix:</strong> Add two people's charts together position by position to see the energy of their relationship.</li>
+              </ul>
+            </div>
+
+            <div class="bg-midnight text-ivory rounded-3xl border border-gold/30 p-6 sm:p-7 shadow-sm">
+              <div class="text-xs font-serif uppercase tracking-widest text-gold font-semibold mb-1">4.2 Domino Effect Case Study</div>
+              <h3 class="text-xl font-bold text-ivory mb-3">Case example linking Karmic Tail → Balance Point → money and love</h3>
+              <div class="text-xs bg-white/10 rounded-xl p-3 mb-3 text-goldLight font-mono">
+                Karmic Tail: 15-20-5 (D1=15) | Money gate C1=7 → Balance Point BP = 15+7 = 22 | Heart=10 | Money($)=11
+              </div>
+              <p class="text-xs text-ivory/80 leading-relaxed mb-3">
+                <strong>Negative side:</strong> If the person is stuck in the 15 (control and jealousy), it pulls the Balance Point 22 (The Fool) into feeling confined and lacking freedom. This then drains the money number 11 until the person burns out.<br>
+                <strong>Positive way forward:</strong> Unlock at D1 (15) with honesty → this gives the Balance Point (22) room for freedom in love → love (10) flows smoothly and unlocks the strong earning power of the 11.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-gold/25 p-6 sm:p-7 shadow-sm animate-fade-in">
+            <div class="text-xs font-serif uppercase tracking-widest text-goldDark font-semibold mb-1">4.3 Consulting Frameworks</div>
+            <h3 class="text-xl font-bold text-midnight mb-4">The 4-step energy transformation process &amp; consulting checklist</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-5 text-xs">
+              <div class="p-4 rounded-2xl bg-ivory border border-midnight/10"><div class="font-bold text-midnight mb-1">1. Diagnose</div>Assess whether the energy is currently showing on the positive (+) or negative (-) side.</div>
+              <div class="p-4 rounded-2xl bg-ivory border border-midnight/10"><div class="font-bold text-midnight mb-1">2. Identify Shadow</div>Point out the behaviours or habits that are pulling the energy to the negative side.</div>
+              <div class="p-4 rounded-2xl bg-ivory border border-midnight/10"><div class="font-bold text-midnight mb-1">3. Design Plus Action</div>Design a concrete positive behaviour to start this week.</div>
+              <div class="p-4 rounded-2xl bg-ivory border border-midnight/10"><div class="font-bold text-midnight mb-1">4. Align with Age</div>Compare with the energy of the person's current age so they act at the right time.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-lavender/40 border border-lavenderDark/20 text-xs text-midnight/85">
+              <strong>3-Step Consulting Checklist when the client raises a concern about money or love:</strong> (1) Always check the Karmic Tail gate <code>D1</code> first → (2) Check the <code>Balance Point</code> to see where love and money are pulling each other down → (3) Only then suggest careers from the <code>$</code> and partners from the heart line
+            </div>
+          </div>
+        `;
+      }
+};
+
+</script>
+  <script>
     // =========================================================================
     // 1. COMPLETE DATASETS (22 ARCANA + BALANCE POINT + 26 KARMIC TAILS + QUIZ)
     // =========================================================================
 
-    const ARCANA_DATA = [
+    let ARCANA_DATA = [
       {
         num: 1, name: "The Magician", thai: "นักบุกเบิกและผู้สร้าง",
         plus: "นักบุกเบิก ไอเดียล้ำ สร้างสิ่งใหม่ได้จริง (Manifestation) เชื่อมั่นในตัวเอง",
@@ -670,7 +1051,7 @@
       }
     ];
 
-    const KARMIC_CATEGORIES = [
+    let KARMIC_CATEGORIES = [
       { id: "all", label: "ทั้งหมด (26)" },
       { id: "power", label: "1. อำนาจ & อิสรภาพ (6)" },
       { id: "family", label: "2. ครอบครัว & สายเลือด (4)" },
@@ -679,7 +1060,7 @@
       { id: "healing", label: "5. บาดแผล & การเยียวยา (6)" }
     ];
 
-    const KARMIC_TAILS = [
+    let KARMIC_TAILS = [
       // 1. Power & Freedom (6)
       { code: "12-16-4", cat: "power", name: "Emperor (จักรพรรดิ)", meaning: "เคยใช้อำนาจเผด็จการ ปัจจุบันมักชอบควบคุมทุกอย่าง กดดันคนรอบข้าง หรือไม่ไว้ใจให้ใครทำแทน", solution: "เปลี่ยนจากการสั่งการเป็นการนำด้วยความเมตตา ยอมรับความอ่อนแอของตัวเอง และรู้จักปล่อยวางการควบคุม" },
       { code: "6-14-8", cat: "power", name: "Dictator (ผู้เผด็จการ)", meaning: "เคยบีบบังคับผู้อื่นด้วยกฎเกณฑ์ที่แข็งกระด้าง ปัจจุบันมักเย็นชา ตัดสินคนอื่น หรือเจอปัญหาความสัมพันธ์ที่ตึงเครียด", solution: "ฝึกความอ่อนโยน ความพอดี และรักอย่างไม่มีเงื่อนไข ลดการตัดสินถูก-ผิดแบบสุดโต่ง" },
@@ -713,7 +1094,7 @@
       { code: "3-13-10", cat: "healing", name: "Suicide / Value of Life (คุณค่าของชีวิต)", meaning: "เคยหมดหวังและยอมแพ้ต่อชีวิต ปัจจุบันมักท้อแท้ง่ายเมื่อเจอวิกฤต หรือรู้สึกว่าชีวิตไม่มีความหมาย", solution: "ฝึกขอบคุณสิ่งเล็กๆ ในทุกวัน กล้าเผชิญหน้ากับการเปลี่ยนแปลง และเป็นแรงบันดาลใจให้คนอื่นรักชีวิต" }
     ];
 
-    const QUIZ_QUESTIONS = [
+    let QUIZ_QUESTIONS = [
       {
         q: "1. จุดเด่นสำคัญของศาสตร์ Destiny Matrix ที่แตกต่างจากโหราศาสตร์แบบดั้งเดิมคือข้อใด?",
         options: [
@@ -825,6 +1206,26 @@
     // 2. MATH ENGINE (DESTINY MATRIX CALCULATIONS)
     // =========================================================================
 
+    const DM_TH = { arcana: ARCANA_DATA, cats: KARMIC_CATEGORIES, karmic: KARMIC_TAILS, quiz: QUIZ_QUESTIONS };
+    function localizeData() {
+      const src = (LANG === 'en' && window.DM_EN && DM_EN.arcana) ? DM_EN : null;
+      ARCANA_DATA = src ? DM_EN.arcana : DM_TH.arcana;
+      KARMIC_CATEGORIES = src ? DM_EN.karmicCats : DM_TH.cats;
+      KARMIC_TAILS = src ? DM_EN.karmic : DM_TH.karmic;
+      QUIZ_QUESTIONS = src ? DM_EN.quiz : DM_TH.quiz;
+    }
+    function syncLangUI() {
+      document.documentElement.lang = LANG;
+      document.title = LANG === 'en' ? 'SatiVision Destiny Matrix' : 'SatiVision Destiny Matrix';
+      document.querySelectorAll('.langt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
+    }
+    function setLang(l) {
+      if (l === LANG) return;
+      LANG = l;
+      try { localStorage.setItem('sv-lang', LANG); } catch (e) {}
+      localizeData(); syncLangUI(); rerenderAll();
+    }
+
     function reduce22(n) {
       let num = Math.abs(parseInt(n, 10)) || 0;
       while (num > 22) {
@@ -907,11 +1308,11 @@
     // =========================================================================
 
     const NAV_ITEMS = [
-      { id: 'curriculum', label: 'บทเรียน 4 ระดับ' },
-      { id: 'calculator', label: 'คำนวณผังจำลอง' },
-      { id: 'arcana', label: 'คลัง 22 พลังงาน' },
-      { id: 'karmic', label: 'หางกรรม 26 แบบ' },
-      { id: 'practice', label: 'ฝึกปฏิบัติ & สอบ' }
+      { id: 'curriculum', get label() { return T('บทเรียน 4 ระดับ', '4-Level Lessons'); } },
+      { id: 'calculator', get label() { return T('คำนวณผังจำลอง', 'Chart Calculator'); } },
+      { id: 'arcana', get label() { return T('คลัง 22 พลังงาน', '22 Energies Library'); } },
+      { id: 'karmic', get label() { return T('หางกรรม 26 แบบ', '26 Karmic Tails'); } },
+      { id: 'practice', get label() { return T('ฝึกปฏิบัติ & สอบ', 'Practice & Quiz'); } }
     ];
 
     let currentTab = 'curriculum';
@@ -969,7 +1370,7 @@
             : 'bg-white text-midnight border-midnight/10 hover:border-gold/50'
         }`;
       });
-      renderLevelContent(lvl);
+      (LANG === 'en' && window.DM_EN && DM_EN.renderLevelContent ? DM_EN.renderLevelContent : renderLevelContent)(lvl);
     }
 
     function renderLevelContent(lvl) {
@@ -1178,15 +1579,15 @@
       const rawYear = parseInt(document.getElementById('input-year').value, 10);
 
       if (!day || day < 1 || day > 31 || !month || !rawYear) {
-        showToast('กรุณากรอกวัน เดือน และปีเกิดให้ถูกต้อง');
+        showToast(T('กรุณากรอกวัน เดือน และปีเกิดให้ถูกต้อง', 'Please enter a valid day, month and year of birth'));
         return;
       }
 
       currentMatrix = calculateMatrix(day, month, rawYear);
       const note = document.getElementById('calc-date-note');
       note.innerHTML = `
-        <span>วันเกิดที่ใช้คำนวณ: <strong>${day}/${month}/${currentMatrix.yearCE} (ค.ศ.)</strong></span>
-        ${currentMatrix.isBE ? `<span class="text-lavenderDark font-medium">• แปลงจาก พ.ศ. ${rawYear} อัตโนมัติ</span>` : ''}
+        <span>${T('วันเกิดที่ใช้คำนวณ', 'Birth date used')}: <strong>${day}/${month}/${currentMatrix.yearCE} (${T('ค.ศ.', 'CE')})</strong></span>
+        ${currentMatrix.isBE ? `<span class="text-lavenderDark font-medium">• ${T(`แปลงจาก พ.ศ. ${rawYear} อัตโนมัติ`, `Converted from BE ${rawYear} automatically`)}</span>` : ''}
         <span>• Karmic Tail: <strong class="text-red-700">${currentMatrix.karmicCode}</strong></span>
       `;
 
@@ -1222,10 +1623,10 @@
           <text x="210" y="406" text-anchor="middle" font-size="10" fill="#D9534F" font-weight="600">KARMIC TAIL (D)</text>
 
           <!-- Ancestral 4 Corners -->
-          ${svgNode(93, 93, 16, '#4F1964', '#FDFBFE', m.F, "showToast('สายตระกูลฝั่งพ่อ (บนซ้าย): เลข " + m.F + "')")}
-          ${svgNode(327, 93, 16, '#4F1964', '#FDFBFE', m.G, "showToast('สายตระกูลฝั่งแม่ (บนขวา): เลข " + m.G + "')")}
-          ${svgNode(327, 327, 16, '#4F1964', '#FDFBFE', m.H, "showToast('สายตระกูลฝั่งพ่อ (ล่างขวา): เลข " + m.H + "')")}
-          ${svgNode(93, 327, 16, '#4F1964', '#FDFBFE', m.I, "showToast('สายตระกูลฝั่งแม่ (ล่างซ้าย): เลข " + m.I + "')")}
+          ${svgNode(93, 93, 16, '#4F1964', '#FDFBFE', m.F, "showToast('" + T('สายตระกูลฝั่งพ่อ (บนซ้าย): เลข ', 'Father line (top left): number ') + m.F + "')")}
+          ${svgNode(327, 93, 16, '#4F1964', '#FDFBFE', m.G, "showToast('" + T('สายตระกูลฝั่งแม่ (บนขวา): เลข ', 'Mother line (top right): number ') + m.G + "')")}
+          ${svgNode(327, 327, 16, '#4F1964', '#FDFBFE', m.H, "showToast('" + T('สายตระกูลฝั่งพ่อ (ล่างขวา): เลข ', 'Father line (bottom right): number ') + m.H + "')")}
+          ${svgNode(93, 327, 16, '#4F1964', '#FDFBFE', m.I, "showToast('" + T('สายตระกูลฝั่งแม่ (ล่างซ้าย): เลข ', 'Mother line (bottom left): number ') + m.I + "')")}
 
           <!-- Talent Inner Nodes -->
           ${svgNode(210, 86, 13, '#3A9AD9', '#FFFFFF', m.B2, "selectCalcZone('talent')")}
@@ -1272,31 +1673,31 @@
     function renderCalcSummary(m) {
       document.getElementById('calc-quick-stats').innerHTML = `
         <button onclick="selectCalcZone('center')" class="p-3.5 rounded-2xl bg-white border border-gold/40 text-left hover:shadow-sm transition">
-          <div class="text-[11px] text-midnight/60">ตัวตนหลัก (Center)</div>
+          <div class="text-[11px] text-midnight/60">${T('ตัวตนหลัก (Center)', 'Core Self (Center)')}</div>
           <div class="font-serif text-2xl font-bold text-midnight mt-0.5">${m.E}</div>
         </button>
         <button onclick="selectCalcZone('karmic')" class="p-3.5 rounded-2xl bg-white border border-red-200 text-left hover:shadow-sm transition">
-          <div class="text-[11px] text-midnight/60">หางกรรม (Tail)</div>
+          <div class="text-[11px] text-midnight/60">${T('หางกรรม (Tail)', 'Karmic Tail')}</div>
           <div class="font-serif text-xl font-bold text-red-700 mt-1">${m.karmicCode}</div>
         </button>
         <button onclick="selectCalcZone('balance')" class="p-3.5 rounded-2xl bg-white border border-emerald-200 text-left hover:shadow-sm transition">
-          <div class="text-[11px] text-midnight/60">จุดตัดรัก-เงิน</div>
+          <div class="text-[11px] text-midnight/60">${T('จุดตัดรัก-เงิน', 'Balance Point')}</div>
           <div class="font-serif text-2xl font-bold text-emerald-700 mt-0.5">${m.BP}</div>
         </button>
         <button onclick="selectCalcZone('money')" class="p-3.5 rounded-2xl bg-white border border-amber-200 text-left hover:shadow-sm transition">
-          <div class="text-[11px] text-midnight/60">เส้นเงิน ($) / รัก (♥)</div>
+          <div class="text-[11px] text-midnight/60">${T('เส้นเงิน ($) / รัก (♥)', 'Money ($) / Love (♥)')}</div>
           <div class="font-serif text-xl font-bold text-goldDark mt-1">${m.Money} / ${m.Love}</div>
         </button>
       `;
 
       const zones = [
-        { id: 'center', label: 'ตัวตนหลัก' },
-        { id: 'portrait', label: 'ภาพลักษณ์' },
-        { id: 'talent', label: 'พรสวรรค์' },
-        { id: 'karmic', label: 'หางกรรม' },
-        { id: 'balance', label: 'จุดตัดรัก-เงิน' },
-        { id: 'love', label: 'ความรัก' },
-        { id: 'money', label: 'การเงิน' }
+        { id: 'center', label: T('ตัวตนหลัก', 'Core Self') },
+        { id: 'portrait', label: T('ภาพลักษณ์', 'Portrait') },
+        { id: 'talent', label: T('พรสวรรค์', 'Talent') },
+        { id: 'karmic', label: T('หางกรรม', 'Karmic Tail') },
+        { id: 'balance', label: T('จุดตัดรัก-เงิน', 'Balance Point') },
+        { id: 'love', label: T('ความรัก', 'Love') },
+        { id: 'money', label: T('การเงิน', 'Money') }
       ];
       document.getElementById('calc-zone-tabs').innerHTML = zones.map(z => `
         <button onclick="selectCalcZone('${z.id}')" data-czone="${z.id}" class="czone-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition"></button>
@@ -1329,12 +1730,12 @@
       const y27 = getArcana(m.annual.y2027);
       document.getElementById('calc-annual').innerHTML = `
         <div class="p-3 rounded-xl bg-white/5">
-          <div class="text-ivory/60">พลังงานปี ${new Date().getFullYear()}:</div>
-          <div class="font-semibold text-goldLight mt-0.5">เลข ${y26.num} — ${y26.name}</div>
+          <div class="text-ivory/60">${T('พลังงานปี', 'Energy for')} ${new Date().getFullYear()}:</div>
+          <div class="font-semibold text-goldLight mt-0.5">${T('เลข', 'Number')} ${y26.num}${T(' — ', ': ')}${y26.name}</div>
         </div>
         <div class="p-3 rounded-xl bg-white/5">
-          <div class="text-ivory/60">พลังงานปี ${new Date().getFullYear() + 1}:</div>
-          <div class="font-semibold text-goldLight mt-0.5">เลข ${y27.num} — ${y27.name}</div>
+          <div class="text-ivory/60">${T('พลังงานปี', 'Energy for')} ${new Date().getFullYear() + 1}:</div>
+          <div class="font-semibold text-goldLight mt-0.5">${T('เลข', 'Number')} ${y27.num}${T(' — ', ': ')}${y27.name}</div>
         </div>
       `;
     }
@@ -1357,23 +1758,23 @@
         box.innerHTML = `
           <div class="flex items-center justify-between mb-3">
             <div>
-              <div class="text-xs text-red-700 font-semibold">Karmic Tail (หางกรรม 3 ตัวล่าง)</div>
-              <h4 class="text-lg font-bold text-midnight">รหัส ${m.karmicCode} ${k ? '— ' + k.name : ''}</h4>
+              <div class="text-xs text-red-700 font-semibold">Karmic Tail (${T('หางกรรม 3 ตัวล่าง', 'the 3 bottom numbers')})</div>
+              <h4 class="text-lg font-bold text-midnight">${T('รหัส', 'Code')} ${m.karmicCode} ${k ? T('— ', '· ') + k.name : ''}</h4>
             </div>
           </div>
           ${k ? `
             <div class="space-y-3 text-sm">
               <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200/70">
-                <div class="text-xs font-bold text-red-800 mb-1">ปมที่มักแสดงออกในปัจจุบัน:</div>
+                <div class="text-xs font-bold text-red-800 mb-1">${T('ปมที่มักแสดงออกในปัจจุบัน:', 'How the pattern tends to show up today:')}</div>
                 <p class="text-midnight/85">${k.meaning}</p>
               </div>
               <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
-                <div class="text-xs font-bold text-emerald-800 mb-1">แนวทางการแก้ไข (ปลดล็อกเป็นบวก):</div>
+                <div class="text-xs font-bold text-emerald-800 mb-1">${T('แนวทางการแก้ไข (ปลดล็อกเป็นบวก):', 'How to resolve it (unlock the positive side):')}</div>
                 <p class="text-midnight/85">${k.solution}</p>
               </div>
             </div>
           ` : `
-            <p class="text-sm text-midnight/75">รหัสหางกรรมของคุณคือ ${m.karmicCode} โดยมีประตูความรัก (D1) คือเลข ${d1Arc.num} (${d1Arc.name}) ให้เน้นปรับพฤติกรรมด้านบวกของเลข ${d1Arc.num}</p>
+            <p class="text-sm text-midnight/75">${T(`รหัสหางกรรมของคุณคือ ${m.karmicCode} โดยมีประตูความรัก (D1) คือเลข ${d1Arc.num} (${d1Arc.name}) ให้เน้นปรับพฤติกรรมด้านบวกของเลข ${d1Arc.num}`, `Your Karmic Tail code is ${m.karmicCode}, and its love gateway (D1) is number ${d1Arc.num} (${d1Arc.name}). Focus on practising the positive side of number ${d1Arc.num}.`)}</p>
           `}
         `;
         return;
@@ -1382,15 +1783,15 @@
       if (zoneId === 'balance') {
         const bpArc = getArcana(m.BP);
         box.innerHTML = `
-          <div class="text-xs text-emerald-700 font-semibold">Balance Point (จุดตัดความรัก-การเงิน: D1 + C1)</div>
-          <h4 class="text-lg font-bold text-midnight mb-3">เลข ${bpArc.num} — ${bpArc.name} (${bpArc.thai})</h4>
+          <div class="text-xs text-emerald-700 font-semibold">Balance Point (${T('จุดตัดความรัก-การเงิน: D1 + C1', 'love-money intersection: D1 + C1')})</div>
+          <h4 class="text-lg font-bold text-midnight mb-3">${T('เลข', 'Number')} ${bpArc.num}${T(' — ', ': ')}${bpArc.name} (${bpArc.thai})</h4>
           <div class="space-y-3 text-sm">
             <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
-              <div class="text-xs font-bold text-emerald-800 mb-1">ด้านบวก (+) สมดุลที่ดึงดูดทั้งรักและเงิน:</div>
+              <div class="text-xs font-bold text-emerald-800 mb-1">${T('ด้านบวก (+) สมดุลที่ดึงดูดทั้งรักและเงิน:', 'Positive side (+), a balance that attracts both love and money:')}</div>
               <p class="text-midnight/85">${bpArc.bpPlus}</p>
             </div>
             <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200/70">
-              <div class="text-xs font-bold text-red-800 mb-1">ด้านลบ (-) อาการเมื่อรักกับเงินดึงกันลง:</div>
+              <div class="text-xs font-bold text-red-800 mb-1">${T('ด้านลบ (-) อาการเมื่อรักกับเงินดึงกันลง:', 'Shadow side (-), when love and money pull each other down:')}</div>
               <p class="text-midnight/85">${bpArc.bpMinus}</p>
             </div>
           </div>
@@ -1403,12 +1804,12 @@
         const b2Arc = getArcana(m.B2);
         const b1Arc = getArcana(m.B1);
         box.innerHTML = `
-          <div class="text-xs text-lavenderDark font-semibold">Talent Zone (พรสวรรค์ 3 ตัวด้านบน)</div>
-          <h4 class="text-lg font-bold text-midnight mb-3">รหัสพรสวรรค์: ${m.B} – ${m.B2} – ${m.B1}</h4>
+          <div class="text-xs text-lavenderDark font-semibold">Talent Zone (${T('พรสวรรค์ 3 ตัวด้านบน', 'the 3 top numbers')})</div>
+          <h4 class="text-lg font-bold text-midnight mb-3">${T('รหัสพรสวรรค์:', 'Talent code:')} ${m.B} – ${m.B2} – ${m.B1}</h4>
           <div class="space-y-2.5 text-xs sm:text-sm">
-            <div class="p-3 rounded-xl bg-ivory border border-midnight/10"><strong>1. พรสวรรค์จากจักรวาล (${bArc.num} ${bArc.name}):</strong> ${bArc.plus}</div>
-            <div class="p-3 rounded-xl bg-ivory border border-midnight/10"><strong>2. พรสวรรค์จากอดีตชาติ (${b2Arc.num} ${b2Arc.name}):</strong> ${b2Arc.plus}</div>
-            <div class="p-3 rounded-xl bg-ivory border border-midnight/10"><strong>3. การแสดงออกในปัจจุบัน (${b1Arc.num} ${b1Arc.name}):</strong> ${b1Arc.plus}</div>
+            <div class="p-3 rounded-xl bg-ivory border border-midnight/10"><strong>${T('1. พรสวรรค์จากจักรวาล', '1. Talent from the universe')} (${bArc.num} ${bArc.name}):</strong> ${bArc.plus}</div>
+            <div class="p-3 rounded-xl bg-ivory border border-midnight/10"><strong>${T('2. พรสวรรค์จากอดีตชาติ', '2. Talent from past lives')} (${b2Arc.num} ${b2Arc.name}):</strong> ${b2Arc.plus}</div>
+            <div class="p-3 rounded-xl bg-ivory border border-midnight/10"><strong>${T('3. การแสดงออกในปัจจุบัน', '3. Expression in the present')} (${b1Arc.num} ${b1Arc.name}):</strong> ${b1Arc.plus}</div>
           </div>
         `;
         return;
@@ -1416,24 +1817,24 @@
 
       // Standard Single Arcana Zones: center, portrait, love, money
       const map = {
-        center: { num: m.E, title: 'Center Energy (แก่นแท้ตัวตนหลัก)' },
-        portrait: { num: m.A, title: 'Portrait Zone (ภาพลักษณ์ภายนอก)' },
-        love: { num: m.Love, title: 'Love Line (ตำแหน่งหัวใจ / ความรัก)' },
-        money: { num: m.Money, title: 'Money Line (ตำแหน่ง $ / การเงินและอาชีพ)' }
+        center: { num: m.E, title: T('Center Energy (แก่นแท้ตัวตนหลัก)', 'Center Energy (essence of the core self)') },
+        portrait: { num: m.A, title: T('Portrait Zone (ภาพลักษณ์ภายนอก)', 'Portrait Zone (outer image)') },
+        love: { num: m.Love, title: T('Love Line (ตำแหน่งหัวใจ / ความรัก)', 'Love Line (heart position / love)') },
+        money: { num: m.Money, title: T('Money Line (ตำแหน่ง $ / การเงินและอาชีพ)', 'Money Line ($ position / finances and career)') }
       };
       const target = map[zoneId] || map.center;
       const arc = getArcana(target.num);
 
       box.innerHTML = `
         <div class="text-xs text-goldDark font-semibold">${target.title}</div>
-        <h4 class="text-lg font-bold text-midnight mb-3">เลข ${arc.num} — ${arc.name} (${arc.thai})</h4>
+        <h4 class="text-lg font-bold text-midnight mb-3">${T('เลข', 'Number')} ${arc.num}${T(' — ', ': ')}${arc.name} (${arc.thai})</h4>
         <div class="space-y-3 text-sm">
           <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
-            <div class="text-xs font-bold text-emerald-800 mb-1">พลังงานด้านบวก (+) เมื่อสมดุล:</div>
+            <div class="text-xs font-bold text-emerald-800 mb-1">${T('พลังงานด้านบวก (+) เมื่อสมดุล:', 'Positive energy (+) when balanced:')}</div>
             <p class="text-midnight/85">${arc.plus}</p>
           </div>
           <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200/70">
-            <div class="text-xs font-bold text-red-800 mb-1">พลังงานด้านลบ (-) เมื่อติดขัด:</div>
+            <div class="text-xs font-bold text-red-800 mb-1">${T('พลังงานด้านลบ (-) เมื่อติดขัด:', 'Shadow energy (-) when blocked:')}</div>
             <p class="text-midnight/85">${arc.minus}</p>
           </div>
         </div>
@@ -1468,7 +1869,7 @@
 
       const grid = document.getElementById('arcana-grid');
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-midnight/60">ไม่พบพลังงานที่ตรงกับคำค้นหา "${q}"</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-midnight/60">${T(`ไม่พบพลังงานที่ตรงกับคำค้นหา "${q}"`, `No energy matches your search "${q}"`)}</div>`;
         return;
       }
 
@@ -1488,20 +1889,20 @@
             ${arcanaViewMode !== 'balance' ? `
               <div class="space-y-2 text-xs sm:text-sm mb-3">
                 <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/60">
-                  <span class="font-bold text-emerald-800">ด้านบวก (+):</span> <span class="text-midnight/85">${a.plus}</span>
+                  <span class="font-bold text-emerald-800">${T('ด้านบวก (+):', 'Positive side (+):')}</span> <span class="text-midnight/85">${a.plus}</span>
                 </div>
                 <div class="p-3 rounded-xl bg-red-50/60 border border-red-200/60">
-                  <span class="font-bold text-red-800">ด้านลบ (-):</span> <span class="text-midnight/85">${a.minus}</span>
+                  <span class="font-bold text-red-800">${T('ด้านลบ (-):', 'Shadow side (-):')}</span> <span class="text-midnight/85">${a.minus}</span>
                 </div>
               </div>
             ` : ''}
 
             ${arcanaViewMode !== 'general' ? `
               <div class="mt-2 pt-3 ${arcanaViewMode === 'all' ? 'border-t border-dashed border-midnight/15' : ''}">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-goldDark mb-2">เมื่ออยู่ในตำแหน่งจุดตัดความรัก-การเงิน (Balance Point)</div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-goldDark mb-2">${T('เมื่ออยู่ในตำแหน่งจุดตัดความรัก-การเงิน (Balance Point)', 'When in the love-money intersection (Balance Point)')}</div>
                 <div class="space-y-2 text-xs">
-                  <div class="text-midnight/85"><strong class="text-emerald-700">(+) สมดุล:</strong> ${a.bpPlus}</div>
-                  <div class="text-midnight/85"><strong class="text-red-700">(-) ติดขัด:</strong> ${a.bpMinus}</div>
+                  <div class="text-midnight/85"><strong class="text-emerald-700">${T('(+) สมดุล:', '(+) Balanced:')}</strong> ${a.bpPlus}</div>
+                  <div class="text-midnight/85"><strong class="text-red-700">${T('(-) ติดขัด:', '(-) Blocked:')}</strong> ${a.bpMinus}</div>
                 </div>
               </div>
             ` : ''}
@@ -1540,7 +1941,7 @@
 
       const grid = document.getElementById('karmic-grid');
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-midnight/60">ไม่พบรหัส Karmic Tail ที่ตรงกับคำค้นหา</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-midnight/60">${T('ไม่พบรหัส Karmic Tail ที่ตรงกับคำค้นหา', 'No Karmic Tail code matches your search')}</div>`;
         return;
       }
 
@@ -1553,11 +1954,11 @@
             <h4 class="font-bold text-midnight text-base mb-3">${k.name}</h4>
             <div class="space-y-2.5 text-xs leading-relaxed">
               <div class="p-3 rounded-xl bg-ivory border border-midnight/10">
-                <div class="font-bold text-red-800 mb-0.5">ปมที่มักแสดงออก:</div>
+                <div class="font-bold text-red-800 mb-0.5">${T('ปมที่มักแสดงออก:', 'How it tends to show up:')}</div>
                 <p class="text-midnight/80">${k.meaning}</p>
               </div>
               <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/60">
-                <div class="font-bold text-emerald-800 mb-0.5">แนวทางปลดล็อกเป็นบวก:</div>
+                <div class="font-bold text-emerald-800 mb-0.5">${T('แนวทางปลดล็อกเป็นบวก:', 'How to unlock the positive side:')}</div>
                 <p class="text-midnight/85">${k.solution}</p>
               </div>
             </div>
@@ -1585,6 +1986,7 @@
 
     // --- 8.1 Manual Calc Drill ---
     let currentDrill = null;
+    let lastDrillAnswers = null;
 
     function generateDrill() {
       const day = Math.floor(Math.random() * 28) + 1;
@@ -1596,6 +1998,7 @@
         `${String(day).padStart(2, '0')} / ${String(month).padStart(2, '0')} / ${year}`;
       ['a', 'b', 'c', 'd', 'e'].forEach(k => document.getElementById(`drill-${k}`).value = '');
       document.getElementById('drill-result').classList.add('hidden');
+      lastDrillAnswers = null;
     }
 
     function checkDrill(e) {
@@ -1606,6 +2009,12 @@
       const ud = parseInt(document.getElementById('drill-d').value, 10);
       const ue = parseInt(document.getElementById('drill-e').value, 10);
 
+      lastDrillAnswers = { ua, ub, uc, ud, ue };
+      renderDrillResult();
+    }
+
+    function renderDrillResult() {
+      const { ua, ub, uc, ud, ue } = lastDrillAnswers;
       const m = currentDrill;
       const allCorrect = ua === m.A && ub === m.B && uc === m.C && ud === m.D && ue === m.E;
       const res = document.getElementById('drill-result');
@@ -1619,13 +2028,13 @@
       const eSum = m.A + m.B + m.C + m.D;
 
       res.innerHTML = `
-        <div class="font-bold text-base mb-2">${allCorrect ? '🎉 ยอดเยี่ยม! คุณคำนวณถูกต้องครบทั้ง 5 จุด' : '💡 ตรวจพบจุดที่ยังไม่ตรง ลองดูวิธีคิดทีละขั้นด้านล่าง:'}</div>
+        <div class="font-bold text-base mb-2">${allCorrect ? T('🎉 ยอดเยี่ยม! คุณคำนวณถูกต้องครบทั้ง 5 จุด', '🎉 Excellent! You got all 5 points right') : T('💡 ตรวจพบจุดที่ยังไม่ตรง ลองดูวิธีคิดทีละขั้นด้านล่าง:', '💡 Some points do not match yet. Here is the working, step by step:')}</div>
         <ul class="space-y-1 text-xs sm:text-sm">
-          <li><strong>จุด A (วันเกิด ${m.day}):</strong> ${m.day > 22 ? `${m.day} ลดทอนเป็น` : 'ไม่เกิน 22 ได้'} <strong>${m.A}</strong> ${ua === m.A ? '✅' : `(คุณตอบ ${ua}) ❌`}</li>
-          <li><strong>จุด B (เดือนเกิด ${m.month}):</strong> ได้ <strong>${m.B}</strong> ${ub === m.B ? '✅' : `(คุณตอบ ${ub}) ❌`}</li>
-          <li><strong>จุด C (ปี ค.ศ. ${m.yearCE}):</strong> ผลรวมเลขโดด = ${ySum} ${ySum > 22 ? `→ ลดทอนได้` : '→ ได้'} <strong>${m.C}</strong> ${uc === m.C ? '✅' : `(คุณตอบ ${uc}) ❌`}</li>
-          <li><strong>จุด D (A+B+C):</strong> ${m.A}+${m.B}+${m.C} = ${dSum} ${dSum > 22 ? `→ ลดทอนได้` : '→ ได้'} <strong>${m.D}</strong> ${ud === m.D ? '✅' : `(คุณตอบ ${ud}) ❌`}</li>
-          <li><strong>จุด E (A+B+C+D):</strong> ${m.A}+${m.B}+${m.C}+${m.D} = ${eSum} ${eSum > 22 ? `→ ลดทอนได้` : '→ ได้'} <strong>${m.E}</strong> ${ue === m.E ? '✅' : `(คุณตอบ ${ue}) ❌`}</li>
+          <li><strong>${T('จุด A (วันเกิด', 'Point A (day')} ${m.day}):</strong> ${m.day > 22 ? `${m.day} ${T('ลดทอนเป็น', 'reduces to')}` : T('ไม่เกิน 22 ได้', 'is 22 or less, so')} <strong>${m.A}</strong> ${ua === m.A ? '✅' : `(${T('คุณตอบ', 'you answered')} ${ua}) ❌`}</li>
+          <li><strong>${T('จุด B (เดือนเกิด', 'Point B (month')} ${m.month}):</strong> ${T('ได้', 'gives')} <strong>${m.B}</strong> ${ub === m.B ? '✅' : `(${T('คุณตอบ', 'you answered')} ${ub}) ❌`}</li>
+          <li><strong>${T('จุด C (ปี ค.ศ.', 'Point C (year CE')} ${m.yearCE}):</strong> ${T('ผลรวมเลขโดด', 'Digit sum')} = ${ySum} ${ySum > 22 ? T('→ ลดทอนได้', '→ reduces to') : T('→ ได้', '→ gives')} <strong>${m.C}</strong> ${uc === m.C ? '✅' : `(${T('คุณตอบ', 'you answered')} ${uc}) ❌`}</li>
+          <li><strong>${T('จุด D (A+B+C):', 'Point D (A+B+C):')}</strong> ${m.A}+${m.B}+${m.C} = ${dSum} ${dSum > 22 ? T('→ ลดทอนได้', '→ reduces to') : T('→ ได้', '→ gives')} <strong>${m.D}</strong> ${ud === m.D ? '✅' : `(${T('คุณตอบ', 'you answered')} ${ud}) ❌`}</li>
+          <li><strong>${T('จุด E (A+B+C+D):', 'Point E (A+B+C+D):')}</strong> ${m.A}+${m.B}+${m.C}+${m.D} = ${eSum} ${eSum > 22 ? T('→ ลดทอนได้', '→ reduces to') : T('→ ได้', '→ gives')} <strong>${m.E}</strong> ${ue === m.E ? '✅' : `(${T('คุณตอบ', 'you answered')} ${ue}) ❌`}</li>
         </ul>
       `;
     }
@@ -1658,7 +2067,7 @@
             </div>
             ${isAnswered ? `
               <div class="mt-3 p-3 rounded-xl text-xs ${chosen === item.ans ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-100/70 text-midnight'}">
-                <strong>${chosen === item.ans ? '✅ ถูกต้อง:' : '💡 เฉลย:'}</strong> ${item.exp}
+                <strong>${chosen === item.ans ? T('✅ ถูกต้อง:', '✅ Correct:') : T('💡 เฉลย:', '💡 Answer:')}</strong> ${item.exp}
               </div>
             ` : ''}
           </div>
@@ -1680,18 +2089,20 @@
       QUIZ_QUESTIONS.forEach((q, idx) => {
         if (quizAnswers[idx] === q.ans) score++;
       });
-      document.getElementById('quiz-score-badge').textContent = `คะแนน: ${score} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quiz-score-badge').textContent = `${T('คะแนน', 'Score')}: ${score} / ${QUIZ_QUESTIONS.length}`;
       if (totalAnswered === QUIZ_QUESTIONS.length) {
-        const msg = score >= 8 ? 'ยอดเยี่ยมมาก! คุณพร้อมนำศาสตร์ Destiny Matrix ไปใช้งานจริงแล้ว' :
-                    score >= 5 ? 'ทำได้ดี! ลองทบทวนจุดที่พลาดในบทเรียนอีกนิดจะแม่นยำขึ้นมาก' :
-                    'ลองกลับไปทบทวนบทเรียน Level 1–4 และแฟลชการ์ดแล้วมาลองใหม่นะคะ';
-        document.getElementById('quiz-summary').innerHTML = `<span class="text-emerald-700 font-bold">ทำครบ 10 ข้อแล้ว! ได้ ${score}/10 คะแนน</span> — ${msg}`;
+        const msg = score >= 8 ? T('ยอดเยี่ยมมาก! คุณพร้อมนำศาสตร์ Destiny Matrix ไปใช้งานจริงแล้ว', 'Outstanding! You are ready to put Destiny Matrix into real use.') :
+                    score >= 5 ? T('ทำได้ดี! ลองทบทวนจุดที่พลาดในบทเรียนอีกนิดจะแม่นยำขึ้นมาก', 'Well done! A little more review of the points you missed will make you much more accurate.') :
+                    T('ลองกลับไปทบทวนบทเรียน Level 1–4 และแฟลชการ์ดแล้วมาลองใหม่นะคะ', 'Try reviewing the Level 1–4 lessons and the flashcards, then come back for another go.');
+        document.getElementById('quiz-summary').innerHTML = `<span class="text-emerald-700 font-bold">${T(`ทำครบ 10 ข้อแล้ว! ได้ ${score}/10 คะแนน`, `All 10 questions done! You scored ${score}/10.`)}</span>${T(' — ', ' ')}${msg}`;
+      } else {
+        document.getElementById('quiz-summary').textContent = T('เลือกคำตอบในแต่ละข้อเพื่อดูเฉลยและคำอธิบายทันที', 'Choose an answer for each question to see the solution and explanation right away.');
       }
     }
 
     function resetQuiz() {
       quizAnswers = {};
-      document.getElementById('quiz-summary').textContent = 'เลือกคำตอบในแต่ละข้อเพื่อดูเฉลยและคำอธิบายทันที';
+      document.getElementById('quiz-summary').textContent = T('เลือกคำตอบในแต่ละข้อเพื่อดูเฉลยและคำอธิบายทันที', 'Choose an answer for each question to see the solution and explanation right away.');
       renderQuiz();
     }
 
@@ -1726,20 +2137,20 @@
         document.getElementById('fc-front-tag').textContent = 'Major Arcana Energy';
         document.getElementById('fc-front-main').textContent = item.num;
         document.getElementById('fc-front-sub').textContent = item.name;
-        document.getElementById('fc-back-title').textContent = `เลข ${item.num} — ${item.name} (${item.thai})`;
+        document.getElementById('fc-back-title').textContent = `${T('เลข', 'Number')} ${item.num}${T(' — ', ': ')}${item.name} (${item.thai})`;
         document.getElementById('fc-back-body').innerHTML = `
-          <div><strong class="text-emerald-700">ด้านบวก (+):</strong> ${item.plus}</div>
-          <div><strong class="text-red-700">ด้านลบ (-):</strong> ${item.minus}</div>
-          <div class="pt-2 border-t border-midnight/10 text-xs"><strong class="text-goldDark">จุดตัด Balance Point (+):</strong> ${item.bpPlus}</div>
+          <div><strong class="text-emerald-700">${T('ด้านบวก (+):', 'Positive side (+):')}</strong> ${item.plus}</div>
+          <div><strong class="text-red-700">${T('ด้านลบ (-):', 'Shadow side (-):')}</strong> ${item.minus}</div>
+          <div class="pt-2 border-t border-midnight/10 text-xs"><strong class="text-goldDark">${T('จุดตัด Balance Point (+):', 'Balance Point (+):')}</strong> ${item.bpPlus}</div>
         `;
       } else {
         document.getElementById('fc-front-tag').textContent = 'Karmic Tail Code';
         document.getElementById('fc-front-main').textContent = item.code;
-        document.getElementById('fc-front-sub').textContent = 'รหัสหางกรรมนี้คือโปรแกรมอะไร และแก้ไขอย่างไร?';
+        document.getElementById('fc-front-sub').textContent = T('รหัสหางกรรมนี้คือโปรแกรมอะไร และแก้ไขอย่างไร?', 'What program does this Karmic Tail code carry, and how do you resolve it?');
         document.getElementById('fc-back-title').textContent = `${item.code} — ${item.name}`;
         document.getElementById('fc-back-body').innerHTML = `
-          <div><strong class="text-red-700">ปมปัจจุบัน:</strong> ${item.meaning}</div>
-          <div><strong class="text-emerald-700">แนวทางปลดล็อก:</strong> ${item.solution}</div>
+          <div><strong class="text-red-700">${T('ปมปัจจุบัน:', 'Current pattern:')}</strong> ${item.meaning}</div>
+          <div><strong class="text-emerald-700">${T('แนวทางปลดล็อก:', 'How to unlock it:')}</strong> ${item.solution}</div>
         `;
       }
     }
@@ -1769,14 +2180,60 @@
       }
       fcIndex = 0;
       renderFlashcard();
-      showToast('สุ่มลำดับการ์ดเรียบร้อยแล้ว');
+      showToast(T('สุ่มลำดับการ์ดเรียบร้อยแล้ว', 'Cards shuffled'));
     }
 
     // =========================================================================
     // 9. INITIALIZATION
     // =========================================================================
 
+    function applyI18nAttrs() {
+      document.querySelectorAll('[data-th]').forEach(el => {
+        el.textContent = T(el.getAttribute('data-th'), el.getAttribute('data-en'));
+      });
+      document.querySelectorAll('[data-ph-th]').forEach(el => {
+        el.placeholder = T(el.getAttribute('data-ph-th'), el.getAttribute('data-ph-en'));
+      });
+    }
+
+    // Re-render everything language-dependent while keeping UI state.
+    function rerenderAll() {
+      applyI18nAttrs();
+      renderNav();
+      switchLevel(currentLevel);
+
+      // Calculator: only recompute when the current inputs are valid (avoids a toast)
+      const cDay = parseInt(document.getElementById('input-day').value, 10);
+      const cMonth = parseInt(document.getElementById('input-month').value, 10);
+      const cYear = parseInt(document.getElementById('input-year').value, 10);
+      if (cDay && cDay >= 1 && cDay <= 31 && cMonth && cYear) handleCalculate();
+
+      renderArcanaLibrary();
+      renderKarmicFilters();
+      renderKarmicDirectory();
+      switchPractice(currentPractice);
+
+      if (currentDrill && lastDrillAnswers && !document.getElementById('drill-result').classList.contains('hidden')) {
+        renderDrillResult();
+      }
+      renderQuiz();
+
+      // Flashcards: keep deck order, index and flip state, swap in the translated items
+      if (fcDeck.length) {
+        const dsrc = fcDeckType === 'arcana' ? ARCANA_DATA : KARMIC_TAILS;
+        const dkey = fcDeckType === 'arcana' ? 'num' : 'code';
+        const mapped = fcDeck.map(it => dsrc.find(x => x[dkey] === it[dkey])).filter(Boolean);
+        fcDeck = mapped.length === fcDeck.length ? mapped : [...dsrc];
+        if (fcIndex >= fcDeck.length) fcIndex = 0;
+        renderFlashcard();
+      } else {
+        setFlashcardDeck(fcDeckType);
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      localizeData(); syncLangUI();
+      applyI18nAttrs();
       renderNav();
       switchLevel(1);
       handleCalculate();
